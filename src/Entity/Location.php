@@ -20,7 +20,7 @@ class Location
     private ?string $locationCountry = null;
 
     #[ORM\Column]
-    private ?float $loactionLatitude = null;
+    private ?float $locationLatitude = null;
 
     #[ORM\Column]
     private ?float $locationLongitude = null;
@@ -54,14 +54,14 @@ class Location
         return $this;
     }
 
-    public function getLoactionLatitude(): ?float
+    public function getLocationLatitude(): ?float
     {
-        return $this->loactionLatitude;
+        return $this->locationLatitude;
     }
 
-    public function setLoactionLatitude(float $loactionLatitude): static
+    public function setLocationLatitude(float $locationLatitude): static
     {
-        $this->loactionLatitude = $loactionLatitude;
+        $this->locationLatitude = $locationLatitude;
 
         return $this;
     }

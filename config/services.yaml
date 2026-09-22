@@ -27,7 +27,6 @@ services:
     App\Service\WeatherService:
         arguments:
             $openWeatherApiKey: "%openWeatherApiKey%"
-            $geoNamesUsername: "%geoNamesUsername%"
 
     App\Service\GeoNamesService:
         arguments:
