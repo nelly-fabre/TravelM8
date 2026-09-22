@@ -1,20 +1,47 @@
-{% extends 'base.html.twig' %}
+{% extends "base.html.twig" %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}TravelM8 - Votre compagnon de voyage{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/wamp64/www/TravelM8/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/wamp64/www/TravelM8/templates/home/index.html.twig</code></li>
-    </ul>
+<div class="navbar">
+    <div class="brand">
+        <span class="brand-icon">✈</span>
+        <span>TravelM8</span>
+    </div>
+    <a href="{{ path('app_login') }}" class="btn btn-primary">Commencer</a>
 </div>
+
+<div class="hero">
+    <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
+    <p>Météo, itinéraire, checklist et partage de voyage.</p>
+    <div class="search-bar">
+        <input type="text" placeholder="Où voulez-vous aller ?" id="search-input">
+        <button class="btn btn-primary">Explorer</button>
+    </div>
+</div>
+
+<div class="feature-cards">
+    <div class="feature-card">Météo</div>
+    <div class="feature-card soon">Traducteur</div>
+    <div class="feature-card soon">Convertisseur</div>
+    <div class="feature-card">Itinéraire</div>
+    <div class="feature-card">Checklist</div>
+    <div class="feature-card">Partage</div>
+</div>
+
+<section class="destinations">
+    <h2>Destinations populaires</h2>
+    <div class="destinations-grid">
+        {% for dest in destinations %}
+            <div class="destination-card">
+                <div class="destination-thumb">{{ dest.location.locationName | slice(0, 1) }}</div>
+                <h3>{{ dest.location.locationName }}</h3>
+                <p class="country">{{ dest.location.locationCountry }}</p>
+                {% if dest.weather %}
+                    <p class="weather">{{ dest.weather.temperature | round }}°C - {{ dest.weather.description }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
 {% endblock %}
