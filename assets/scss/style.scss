@@ -1,0 +1,41 @@
+@use "variables" as *;
+@use "navbar" as *;
+@use "hero" as *;
+@use "features" as *;
+@use "destinations" as *;
+@use "footer" as *;
+@use "auth" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+
+// Global styles
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-surface);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    margin: 0;
+    line-height: 1.15;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
