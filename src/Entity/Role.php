@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RoleRepository::class)]
+#[ORM\Table(name: '`role`')]
 class Role
 {
     #[ORM\Id]
@@ -15,8 +16,8 @@ class Role
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $rolename = null;
+    #[ORM\Column(name: 'rolename', length: 255)]
+    private ?string $roleName = null;
 
     /**
      * @var Collection<int, User>
@@ -34,14 +35,14 @@ class Role
         return $this->id;
     }
 
-    public function getRolename(): ?string
+    public function getRoleName(): ?string
     {
-        return $this->rolename;
+        return $this->roleName;
     }
 
-    public function setRolename(string $rolename): static
+    public function setRoleName(string $roleName): static
     {
-        $this->rolename = $rolename;
+        $this->roleName = $roleName;
 
         return $this;
     }
@@ -67,7 +68,6 @@ class Role
     public function removeUser(User $user): static
     {
         if ($this->users->removeElement($user)) {
-            // set the owning side to null (unless already changed)
             if ($user->getRole() === $this) {
                 $user->setRole(null);
             }
