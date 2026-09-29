@@ -3,20 +3,15 @@
 {% block title %}TravelM8 - Votre compagnon de voyage{% endblock %}
 
 {% block body %}
-<div class="navbar">
-    <div class="brand">
-        <span class="brand-icon">✈</span>
-        <span>TravelM8</span>
-    </div>
-    <a href="{{ path('app_login') }}" class="btn btn-primary">Commencer</a>
-</div>
-
-<div class="hero">
-    <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
-    <p>Météo, itinéraire, checklist et partage de voyage.</p>
-    <div class="search-bar">
-        <input type="text" placeholder="Où voulez-vous aller ?" id="search-input">
-        <button class="btn btn-primary">Explorer</button>
+<div class="hero" style="background-image: url('{{ asset('img/hero_bg.webp') }}');">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+        <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
+        <p>Météo, itinéraire, checklist et partage de voyage.</p>
+        <div class="search-bar">
+            <input type="text" placeholder="Où voulez-vous aller ?" id="search-input">
+            <button class="btn btn-primary">Explorer</button>
+        </div>
     </div>
 </div>
 

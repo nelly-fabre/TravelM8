@@ -10,7 +10,25 @@
         {% block stylesheets %}{% endblock %}
     </head>
     <body>
+        <nav class="navbar">
+            <div class="navbar__container">
+                <a href="{{ path('app_home') }}" class="navbar__logo">
+                    <span class="brand-icon">✈</span> TravelM8
+                </a>
+                
+                <div class="navbar__menu">
+                    {% if app.user %}
+                        <span class="navbar__user">{{ app.user.userEmail }}</span>
+                        <a href="{{ path('app_trip_index') }}" class="navbar__link">Mes voyages</a>
+                        <a href="{{ path('app_logout') }}" class="navbar__link navbar__link--logout">Déconnexion</a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="navbar__link navbar__link--primary">Commencer</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
         {% block body %}{% endblock %}
         
     </body>
-</html>s
+</html>
