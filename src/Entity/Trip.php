@@ -22,15 +22,15 @@ class Trip
     private ?int $tripPeopleCount = null;
 
     #[ORM\Column(nullable: true)]
-    private ?float $tripPlannerBudget = null;
+    private ?float $tripPlannedBudget = null;
 
     #[ORM\ManyToOne(inversedBy: 'trips')]
-    private ?User $User = null;
+    private ?User $user = null;
 
     /**
      * @var Collection<int, Step>
      */
-    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'Trip')]
+    #[ORM\OneToMany(targetEntity: Step::class, mappedBy: 'trip')]
     private Collection $steps;
 
     /**
@@ -74,26 +74,26 @@ class Trip
         return $this;
     }
 
-    public function getTripPlannerBudget(): ?float
+    public function getTripPlannedBudget(): ?float
     {
-        return $this->tripPlannerBudget;
+        return $this->tripPlannedBudget;
     }
 
-    public function setTripPlannerBudget(?float $tripPlannerBudget): static
+    public function setTripPlannedBudget(?float $tripPlannedBudget): static
     {
-        $this->tripPlannerBudget = $tripPlannerBudget;
+        $this->tripPlannedBudget = $tripPlannedBudget;
 
         return $this;
     }
 
     public function getUser(): ?User
     {
-        return $this->User;
+        return $this->user;
     }
 
-    public function setUser(?User $User): static
+    public function setUser(?User $user): static
     {
-        $this->User = $User;
+        $this->user = $user;
 
         return $this;
     }
@@ -119,7 +119,6 @@ class Trip
     public function removeStep(Step $step): static
     {
         if ($this->steps->removeElement($step)) {
-            // set the owning side to null (unless already changed)
             if ($step->getTrip() === $this) {
                 $step->setTrip(null);
             }
@@ -149,7 +148,6 @@ class Trip
     public function removeChecklistItem(ChecklistItem $checklistItem): static
     {
         if ($this->checklistItems->removeElement($checklistItem)) {
-            // set the owning side to null (unless already changed)
             if ($checklistItem->getTrip() === $this) {
                 $checklistItem->setTrip(null);
             }
