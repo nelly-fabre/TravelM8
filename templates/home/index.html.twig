@@ -5,6 +5,17 @@
 {% block body %}
 <div class="hero" style="background-image: url('{{ asset('img/hero_bg.webp') }}');">
     <div class="hero__overlay"></div>
+    
+    {% if app.user and nextTrip %}
+        <div class="hero__next-trip">
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: var(--color-muted);">Prochain voyage</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; font-size: 1.5rem; color: var(--color-ink);">{{ nextTrip.tripName }}</h3>
+                <a href="{{ path('app_trip_show', {'id': nextTrip.id}) }}" class="btn btn-primary">Accéder</a>
+            </div>
+        </div>
+    {% endif %}
+    
     <div class="hero__content">
         <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
         <p>Météo, itinéraire, checklist et partage de voyage.</p>
