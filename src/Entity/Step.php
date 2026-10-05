@@ -23,7 +23,10 @@ class Step
     private ?\DateTime $stepEndDate = null;
 
     #[ORM\ManyToOne(inversedBy: 'steps')]
-    private ?Trip $Trip = null;
+    private ?Trip $trip = null;
+
+    #[ORM\ManyToOne]
+    private ?Location $location = null;
 
     public function getId(): ?int
     {
@@ -68,12 +71,24 @@ class Step
 
     public function getTrip(): ?Trip
     {
-        return $this->Trip;
+        return $this->trip;
     }
 
-    public function setTrip(?Trip $Trip): static
+    public function setTrip(?Trip $trip): static
     {
-        $this->Trip = $Trip;
+        $this->trip = $trip;
+
+        return $this;
+    }
+
+    public function getLocation(): ?Location
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?Location $location): static
+    {
+        $this->location = $location;
 
         return $this;
     }

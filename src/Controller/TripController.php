@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Trip;
 use App\Form\TripType;
 use App\Repository\TripRepository;
+use App\Service\WeatherService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -49,14 +50,26 @@ final class TripController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_trip_show', methods: ['GET'])]
-    public function show(Trip $trip): Response
-    {
+    public function show(
+        Trip $trip,
+        WeatherService $weatherService
+    ): Response {
         if ($trip->getUser() !== $this->getUser()) {
             throw $this->createAccessDeniedException('You cannot view this trip.');
         }
 
+        // Enrichir les steps avec la météo
+        $stepsWithWeather = [];
+        foreach ($trip->getSteps() as $step) {
+            $stepsWithWeather[] = [
+                'step' => $step,
+                'weather' => $step->getLocation() ? $weatherService->getCurrentWeather($step->getLocation()->getLocationName()) : null,
+            ];
+        }
+
         return $this->render('trip/show.html.twig', [
             'trip' => $trip,
+            'stepsWithWeather' => $stepsWithWeather,
         ]);
     }
 
