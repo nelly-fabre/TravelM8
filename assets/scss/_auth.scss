@@ -26,7 +26,8 @@ select {
     }
 
     &::placeholder {
-        color: var(--color-muted);
+        color: #b0b0b0;
+        font-style: italic;
     }
 }
 
@@ -63,94 +64,5 @@ button {
 
     &:hover {
         background: var(--color-surface-alt);
-    }
-}
-
-// Forms
-.form-wrapper {
-    max-width: 600px;
-    margin: 0 auto;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    box-shadow: var(--shadow-card);
-}
-
-.trip-form-container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 2rem;
-
-    .trip-form-header {
-        text-align: center;
-        margin-bottom: 2rem;
-
-        h1 {
-            font-size: 2rem;
-            color: var(--color-ink);
-            margin: 0 0 0.5rem 0;
-        }
-
-        p {
-            color: var(--color-muted);
-            font-size: 1.1rem;
-            margin: 0;
-        }
-    }
-}
-
-.trip-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group label {
-    font-weight: 600;
-    color: var(--color-ink);
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
-}
-
-.form-control {
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: 1rem;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    transition: all 0.2s;
-
-    &:focus {
-        outline: none;
-        border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(47, 95, 238, 0.1);
-    }
-
-    &::placeholder {
-        color: var(--color-muted);
-    }
-}
-
-.form-group small {
-    color: #e74c3c;
-    font-size: 0.85rem;
-    margin-top: 0.25rem;
-}
-
-.form-actions {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-
-    button {
-        flex: 1;
     }
 }
