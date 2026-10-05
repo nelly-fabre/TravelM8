@@ -51,7 +51,9 @@ final class TripController extends AbstractController
     #[Route('/{id}', name: 'app_trip_show', methods: ['GET'])]
     public function show(Trip $trip): Response
     {
-        $this->denyAccessUnlessGranted('view', $trip);
+        if ($trip->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You cannot view this trip.');
+        }
 
         return $this->render('trip/show.html.twig', [
             'trip' => $trip,
@@ -61,7 +63,9 @@ final class TripController extends AbstractController
     #[Route('/{id}/edit', name: 'app_trip_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Trip $trip, EntityManagerInterface $entityManager): Response
     {
-        $this->denyAccessUnlessGranted('edit', $trip);
+        if ($trip->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You cannot edit this trip.');
+        }
 
         $form = $this->createForm(TripType::class, $trip);
         $form->handleRequest($request);
@@ -81,7 +85,9 @@ final class TripController extends AbstractController
     #[Route('/{id}', name: 'app_trip_delete', methods: ['POST'])]
     public function delete(Request $request, Trip $trip, EntityManagerInterface $entityManager): Response
     {
-        $this->denyAccessUnlessGranted('delete', $trip);
+        if ($trip->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You cannot delete this trip.');
+        }
 
         if ($this->isCsrfTokenValid('delete' . $trip->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($trip);

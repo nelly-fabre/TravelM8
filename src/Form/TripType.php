@@ -27,13 +27,10 @@ class TripType extends AbstractType
                     'placeholder' => 'Entrez le nombre de personnes',
                 ],
             ])
-            ->add('tripPlannedBudget', NumberType::class, [
-                'label' => 'Budget prévu',
-                'currency' => 'EUR',
+            ->add('tripPlannedBudget', null, [
+                'label' => 'Budget prévu (optionnel)',
                 'required' => false,
-                'attr' => [
-                    'placeholder' => 'Entrez le budget prévu',
-                ],
+                'attr' => ['placeholder' => '1000', 'type' => 'number', 'step' => '0.01']
             ])
         ;
     }
