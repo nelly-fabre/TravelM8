@@ -19,8 +19,16 @@ final class HomeController extends AbstractController
         WeatherService $weatherService,
         GeoNamesService $geoNamesService
     ): Response {
+        // Get all locations
+        $allLocations = $locationRepository->findAll();
+
+        // Shuffle randomly and take 4
+        shuffle($allLocations);
+        $randomLocations = array_slice($allLocations, 0, 4);
+
+        // Enrich with weather and country information
         $destinations = [];
-        foreach ($locationRepository->findAll() as $location) {
+        foreach ($randomLocations as $location) {
             $destinations[] = [
                 'location' => $location,
                 'weather' => $weatherService->getCurrentWeather($location->getLocationName()),
