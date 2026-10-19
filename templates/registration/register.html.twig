@@ -1,19 +1,45 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Inscription{% endblock %}
+{% block title %}Inscription - TravelM8{% endblock %}
 
 {% block body %}
-    <h1>Inscription</h1>
+<div class="trip-form-container">
+    <div class="trip-form-header">
+        <h1>Inscription</h1>
+        <p>Créez votre compte pour commencer à planifier vos voyages</p>
+    </div>
 
-    {{ form_errors(registrationForm) }}
+    <div class="form-wrapper">
+        {{ form_errors(registrationForm) }}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.userEmail) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Mot de passe'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+        {{ form_start(registrationForm, {'attr': {'class': 'trip-form'}}) }}
+            <div class="form-group">
+                {{ form_label(registrationForm.userName, 'Nom') }}
+                {{ form_widget(registrationForm.userName, {'attr': {'class': 'form-control', 'placeholder': 'ex: Thomas'}}) }}
+                {{ form_errors(registrationForm.userName) }}
+            </div>
+            <div class="form-group">
+                {{ form_label(registrationForm.userEmail, 'Adresse e-mail') }}
+                {{ form_widget(registrationForm.userEmail, {'attr': {'class': 'form-control', 'placeholder': 'nom@exemple.com'}}) }}
+                {{ form_errors(registrationForm.userEmail) }}
+            </div>
 
-        <button type="submit" class="btn">S'inscrire</button>
-    {{ form_end(registrationForm) }}
+            <div class="form-group">
+                {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="form-group form-group--checkbox">
+                {{ form_label(registrationForm.agreeTerms, "J'accepte les conditions d'utilisation") }}
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+            </div>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
 {% endblock %}

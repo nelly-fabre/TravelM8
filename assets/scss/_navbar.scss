@@ -6,8 +6,7 @@
 }
 
 .navbar__container {
-    max-width: 1200px;
-    margin: 0 auto;
+    margin: 0 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -85,6 +84,12 @@
     &.active {
         display: flex;
     }
+}
+
+.navbar__auth {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .navbar__link {

@@ -31,7 +31,16 @@
                         <a href="{{ path('app_logout') }}" class="navbar__link navbar__link--logout">Déconnexion</a>
                     </div>
                 {% else %}
-                    <a href="{{ path('app_login') }}" class="btn btn-primary">Commencer</a>
+                    <button class="navbar__burger" id="burger-toggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="navbar__menu" id="navbar-menu">
+                        <a href="{{ path('app_login') }}" class="navbar__link">Connexion</a>
+                        <a href="{{ path('app_register') }}" class="navbar__link navbar__link--primary">S'inscrire</a>
+                    </div>
                 {% endif %}
             </div>
         </nav>
