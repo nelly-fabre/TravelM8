@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une étape - TravelM8{% endblock %}
+
+{% block body %}
+<div class="trip-form-container">
+    <div class="trip-form-header">
+        <h1>Ajouter une étape</h1>
+        <p>Pour le voyage "{{ trip.tripName }}"</p>
+    </div>
+
+    <div class="form-wrapper">
+        {{ form_start(form, {'attr': {'class': 'trip-form'}}) }}
+            <div class="form-group">
+                {{ form_label(form.stepTitle) }}
+                {{ form_widget(form.stepTitle, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.stepTitle) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.locationName) }}
+                {{ form_widget(form.locationName, {'attr': {'class': 'form-control city-autocomplete', 'data-endpoint': path('app_search_cities')}}) }}
+                {{ form_errors(form.locationName) }}
+                {{ form_widget(form.locationCountry) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.stepStartDate) }}
+                {{ form_widget(form.stepStartDate, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.stepStartDate) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.stepEndDate) }}
+                {{ form_widget(form.stepEndDate, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.stepEndDate) }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Ajouter l'étape</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+
+    <a href="{{ path('app_trip_show', {'id': trip.id}) }}" class="btn btn-secondary">Retour au voyage</a>
+</div>
+<script src="/js/city-autocomplete.js" defer></script>
+{% endblock %}

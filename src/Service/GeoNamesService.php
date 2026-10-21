@@ -55,4 +55,38 @@ class GeoNamesService
             return null;
         }
     }
+
+    public function searchCities(string $query): array
+    {
+        if (mb_strlen($query) < 2) {
+            return [];
+        }
+
+        $url = 'http://api.geonames.org/searchJSON?' . http_build_query([
+            'name_startsWith' => $query,
+            'maxRows' => 8,
+            'featureClass' => 'P',
+            'orderby' => 'population',
+            'username' => $this->username,
+            'lang' => 'fr',
+        ]);
+
+        try {
+            $response = $this->httpClient->request('GET', $url, ['timeout' => 5]);
+            $data = $response->toArray(false);
+        } catch (\Throwable) {
+            return [];
+        }
+
+        $results = [];
+        foreach ($data['geonames'] ?? [] as $place) {
+            $results[] = [
+                'name' => $place['name'],
+                'country' => $place['countryName'] ?? '',
+                'label' => $place['name'] . ($place['countryName'] ? ', ' . $place['countryName'] : ''),
+            ];
+        }
+
+        return $results;
+    }
 }

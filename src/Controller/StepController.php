@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Location;
+use App\Entity\Step;
+use App\Entity\Trip;
+use App\Form\StepType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class StepController extends AbstractController
+
+{
+    #[Route('/trip/{id}/step/new', name: 'app_step_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, Trip $trip, EntityManagerInterface $entityManager): Response
+    {
+        if ($trip->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You cannot edit this trip.');
+        }
+
+        $step = new Step();
+        $step->setTrip($trip);
+
+        $form = $this->createForm(StepType::class, $step);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $name = $form->get('locationName')->getData();
+            $country = $form->get('locationCountry')->getData() ?? '';
+
+            $location = $entityManager->getRepository(Location::class)->findOneBy([
+                'locationName' => $name,
+                'locationCountry' => $country,
+            ]);
+
+            if (!$location) {
+                $location = new Location();
+                $location->setLocationName($name);
+                $location->setLocationCountry($country);
+                $location->setLocationLatitude(0);
+                $location->setLocationLongitude(0);
+                $entityManager->persist($location);
+            }
+
+            $step->setLocation($location);
+            $entityManager->persist($step);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_trip_show', ['id' => $trip->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('step/new.html.twig', [
+            'trip' => $trip,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/step/{id}/delete', name: 'app_step_delete', methods: ['POST'])]
+    public function delete(Request $request, Step $step, EntityManagerInterface $entityManager): Response
+    {
+        $trip = $step->getTrip();
+
+        if ($trip->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException('You cannot delete this step.');
+        }
+
+        if ($this->isCsrfTokenValid('delete-step' . $step->getId(), $request->getPayload()->getString('_token'))) {
+            $entityManager->remove($step);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_trip_show', ['id' => $trip->getId()], Response::HTTP_SEE_OTHER);
+    }
+}

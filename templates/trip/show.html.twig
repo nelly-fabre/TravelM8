@@ -4,24 +4,26 @@
 
 {% block body %}
 <div class="trip-detail-container">
-  <div class="trip-detail-header">
-    <div class="trip-detail-header__title">
-        <div>
-            <h1>{{ trip.tripName }}</h1>
-            <p class="trip-detail-meta">{{ trip.tripPeopleCount }} voyageur{% if trip.tripPeopleCount > 1 %}s{% endif %}{% if trip.tripPlannedBudget %} • {{ trip.tripPlannedBudget | number_format(2, ',', ' ') }} €{% endif %}</p>
+    <div class="trip-detail-header">
+        <div class="trip-detail-header__title">
+            <div>
+                <h1>{{ trip.tripName }}</h1>
+                <p class="trip-detail-meta">{{ trip.tripPeopleCount }} voyageur{% if trip.tripPeopleCount > 1 %}s{% endif %}{% if trip.tripPlannedBudget %} • {{ trip.tripPlannedBudget | number_format(2, ',', ' ') }} €{% endif %}</p>
+            </div>
+            <button class="share-btn" title="Partager" onclick="alert('Partage bientôt disponible')">🔗</button>
         </div>
-        <button class="share-btn" title="Partager" onclick="alert('Partage bientôt disponible')">🔗</button>
+        <div class="trip-detail-header__actions">
+            <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-primary">Éditer</a>
+            <a href="{{ path('app_trip_index') }}" class="btn btn-secondary">Retour</a>
+        </div>
     </div>
-    <div class="trip-detail-header__actions">
-        <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-primary">Éditer</a>
-        <a href="{{ path('app_trip_index') }}" class="btn btn-secondary">Retour</a>
-    </div>
-</div>
-</div>
 
-    {% if stepsWithWeather is not empty %}
-        <div class="trip-detail-steps">
+    <div class="trip-detail-steps">
+        <div class="trip-detail-steps__header">
             <h2>Étapes du voyage</h2>
+        </div>
+
+        {% if stepsWithWeather is not empty %}
             <div class="steps-list">
                 {% for item in stepsWithWeather %}
                     <div class="step-card">
@@ -40,11 +42,20 @@
                                 <span>{{ item.weather.description }}</span>
                             </div>
                         {% endif %}
+                        <form method="post" action="{{ path('app_step_delete', {'id': item.step.id}) }}" class="step-card__delete">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete-step' ~ item.step.id) }}">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Supprimer cette étape ?')">Supprimer</button>
+                        </form>
                     </div>
                 {% endfor %}
             </div>
-        </div>
-    {% endif %}
+        {% else %}
+            <div class="empty-section">
+                <p>Aucune étape planifiée pour ce voyage.</p>
+            </div>
+        {% endif %}
+        <a href="{{ path('app_step_new', {'id': trip.id}) }}" class="btn btn-primary">Ajouter une étape</a>
+    </div>
 
     {% if trip.checklistItems is not empty %}
         <div class="trip-detail-checklist">
@@ -61,10 +72,10 @@
     {% endif %}
 
     <div class="trip-detail-footer">
-    <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" class="trip-delete-form">
-        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trip.id) }}">
-        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
-    </form>
-</div>
+        <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" class="trip-delete-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trip.id) }}">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
+        </form>
+    </div>
 </div>
 {% endblock %}
