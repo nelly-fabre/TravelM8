@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Step;
 use App\Entity\Trip;
 use App\Form\TripType;
 use App\Repository\TripRepository;
@@ -58,9 +59,12 @@ final class TripController extends AbstractController
             throw $this->createAccessDeniedException('You cannot view this trip.');
         }
 
-        // Enrichir les steps avec la météo
+        // Enrichir les steps avec la météo & Tri des étapes par date de début (la plus proche en premier)
+        $steps = $trip->getSteps()->toArray();
+        usort($steps, fn(Step $a, Step $b) => $a->getStepStartDate() <=> $b->getStepStartDate());
+
         $stepsWithWeather = [];
-        foreach ($trip->getSteps() as $step) {
+        foreach ($steps as $step) {
             $stepsWithWeather[] = [
                 'step' => $step,
                 'weather' => $step->getLocation() ? $weatherService->getCurrentWeather($step->getLocation()->getLocationName()) : null,

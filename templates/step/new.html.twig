@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Ajouter une étape - TravelM8{% endblock %}
+{% block title %}{{ step is defined ? 'Modifier l\'étape' : 'Ajouter une étape' }} - TravelM8{% endblock %}
 
 {% block body %}
 <div class="trip-form-container">
     <div class="trip-form-header">
-        <h1>Ajouter une étape</h1>
+        <h1>{{ step is defined ? 'Modifier l\'étape' : 'Ajouter une étape' }}</h1>
         <p>Pour le voyage "{{ trip.tripName }}"</p>
     </div>
 
@@ -37,7 +37,7 @@
             </div>
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Ajouter l'étape</button>
+                 <button type="submit" class="btn btn-primary">{{ step is defined ? 'Enregistrer' : 'Ajouter l\'étape' }}</button>
             </div>
         {{ form_end(form) }}
     </div>

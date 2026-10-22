@@ -247,6 +247,13 @@
     box-shadow: var(--shadow-card);
 }
 
+.step-card__actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
 .step-card__header {
     margin-bottom: 1rem;
 

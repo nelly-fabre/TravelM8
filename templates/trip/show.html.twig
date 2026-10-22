@@ -43,8 +43,9 @@
                             </div>
                         {% endif %}
                         <form method="post" action="{{ path('app_step_delete', {'id': item.step.id}) }}" class="step-card__delete">
+                            <a href="{{ path('app_step_edit', {'id': item.step.id}) }}" class="btn btn-secondary">Modifier</a>
                             <input type="hidden" name="_token" value="{{ csrf_token('delete-step' ~ item.step.id) }}">
-                            <button type="submit" class="btn btn-danger" onclick="return confirm('Supprimer cette étape ?')">Supprimer</button>
+                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Supprimer cette étape ?')">Supprimer cette étape</button>
                         </form>
                     </div>
                 {% endfor %}
