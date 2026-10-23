@@ -3,51 +3,60 @@
 {% block title %}TravelM8 - Votre compagnon de voyage{% endblock %}
 
 {% block body %}
-<div class="hero" style="background-image: url('{{ asset('img/hero_bg.webp') }}');">
-    <div class="hero__overlay"></div>
+    <div class="hero" style="background-image: url('{{ asset('img/hero_bg.webp') }}');">
+        <div class="hero__overlay"></div>
     
-    {% if app.user and nextTrip %}
-        <div class="hero__next-trip">
-            <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: var(--color-muted);">Prochain voyage</p>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h3 style="margin: 0; font-size: 1.5rem; color: var(--color-ink);">{{ nextTrip.tripName }}</h3>
-                <a href="{{ path('app_trip_show', {'id': nextTrip.id}) }}" class="btn btn-primary">Accéder</a>
+        {% if app.user and nextTrip %}
+            <div class="hero__next-trip">
+                <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: var(--color-muted);">Prochain voyage</p>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="margin: 0; font-size: 1.5rem; color: var(--color-ink);">{{ nextTrip.tripName }}</h3>
+                    <a href="{{ path('app_trip_show', {'id': nextTrip.id}) }}" class="btn btn-primary">Accéder</a>
+                </div>
             </div>
-        </div>
-    {% endif %}
+        {% endif %}
     
-    <div class="hero__content">
-        <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
-        <p>Météo, itinéraire, checklist et partage de voyage.</p>
-        <div class="search-bar">
-            <input type="text" placeholder="Où voulez-vous aller ?" id="search-input">
-            <button class="btn btn-primary">Explorer</button>
+        <div class="hero__content">
+            <h1>Votre <span>compagnon</span> de voyage, partout dans le monde</h1>
+            <p>Météo, itinéraire, checklist et partage de voyage.</p>
+            <form method="get" action="{{ path('app_trip_new') }}" class="search-bar">
+                <input
+                    type="text"
+                    name="destination"
+                    id="search-input"
+                    placeholder="Où voulez-vous aller ?"
+                    autocomplete="off"
+                    class="form-control city-autocomplete"
+                    data-endpoint="{{ path('app_search_cities') }}"
+                >
+                <button type="submit" class="btn btn-primary">Explorer</button>
+            </form>
         </div>
     </div>
-</div>
 
-<div class="feature-cards">
-    <div class="feature-card">Météo</div>
-    <div class="feature-card soon">Traducteur</div>
-    <div class="feature-card soon">Convertisseur</div>
-    <div class="feature-card">Itinéraire</div>
-    <div class="feature-card">Checklist</div>
-    <div class="feature-card">Partage</div>
-</div>
-
-<section class="destinations">
-    <h2>Destinations populaires</h2>
-    <div class="destinations-grid">
-        {% for dest in destinations %}
-            <div class="destination-card">
-                <div class="destination-thumb">{{ dest.location.locationName | slice(0, 1) }}</div>
-                <h3>{{ dest.location.locationName }}</h3>
-                <p class="country">{{ dest.location.locationCountry }}</p>
-                {% if dest.weather %}
-                    <p class="weather">{{ dest.weather.temperature | round }}°C - {{ dest.weather.description }}</p>
-                {% endif %}
-            </div>
-        {% endfor %}
+    <div class="feature-cards">
+        <div class="feature-card">Météo</div>
+        <div class="feature-card soon">Traducteur</div>
+        <div class="feature-card soon">Convertisseur</div>
+        <div class="feature-card">Itinéraire</div>
+        <div class="feature-card">Checklist</div>
+        <div class="feature-card">Partage</div>
     </div>
-</section>
+
+    <section class="destinations">
+        <h2>Destinations populaires</h2>
+        <div class="destinations-grid">
+            {% for dest in destinations %}
+                <div class="destination-card">
+                    <div class="destination-thumb">{{ dest.location.locationName|slice(0, 1) }}</div>
+                    <h3>{{ dest.location.locationName }}</h3>
+                    <p class="country">{{ dest.location.locationCountry }}</p>
+                    {% if dest.weather %}
+                        <p class="weather">{{ dest.weather.temperature|round }}°C - {{ dest.weather.description }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <script src="/js/city-autocomplete.js" defer></script>
 {% endblock %}

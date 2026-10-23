@@ -1,11 +1,12 @@
 (() => {
     const input = document.querySelector(".city-autocomplete");
+    if (!input) return;
+
+    const endpoint = input.dataset.endpoint;
     const countryField = document.querySelector(
         'input[name="step[locationCountry]"]',
     );
-    const endpoint = input?.dataset.endpoint;
-
-    if (!input || !countryField || !endpoint) return;
+    if (!endpoint) return;
 
     const list = document.createElement("ul");
     list.className = "autocomplete-list";
@@ -13,12 +14,16 @@
 
     let timer = null;
 
+    const clearList = () => {
+        list.innerHTML = "";
+    };
+
     input.addEventListener("input", () => {
         clearTimeout(timer);
         const query = input.value.trim();
 
         if (query.length < 2) {
-            list.innerHTML = "";
+            clearList();
             return;
         }
 
@@ -26,19 +31,30 @@
             const response = await fetch(
                 `${endpoint}?q=${encodeURIComponent(query)}`,
             );
-            const cities = await response.json();
+            if (!response.ok) return;
 
-            list.innerHTML = "";
+            const cities = await response.json();
+            clearList();
+
             cities.forEach((city) => {
                 const li = document.createElement("li");
                 li.textContent = city.label;
                 li.addEventListener("click", () => {
                     input.value = city.name;
-                    countryField.value = city.country;
-                    list.innerHTML = "";
+                    if (countryField) {
+                        countryField.value = city.country;
+                    }
+                    clearList();
                 });
                 list.appendChild(li);
             });
         }, 300);
+    });
+
+    // Fermer la liste si on clique ailleurs
+    document.addEventListener("click", (event) => {
+        if (!input.parentNode.contains(event.target)) {
+            clearList();
+        }
     });
 })();

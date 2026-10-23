@@ -34,6 +34,11 @@ final class TripController extends AbstractController
         $trip = new Trip();
         $trip->setUser($this->getUser());
 
+        $destination = trim((string) $request->query->get('destination', ''));
+        if ($destination !== '' && $request->isMethod('GET')) {
+            $trip->setTripName('Voyage à ' . $destination);
+        }
+
         $form = $this->createForm(TripType::class, $trip);
         $form->handleRequest($request);
 

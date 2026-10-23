@@ -3,38 +3,42 @@
 {% block title %}Connexion - TravelM8{% endblock %}
 
 {% block body %}
-<div class="trip-form-container">
-    <div class="trip-form-header">
-        <h1>Connexion</h1>
-        <p>Retrouvez vos voyages</p>
-    </div>
+    <div class="trip-form-container">
+        <div class="trip-form-header">
+            <h1>Connexion</h1>
+            <p>Retrouvez vos voyages</p>
+        </div>
 
-    <div class="form-wrapper">
-        <form method="post" class="trip-form">
-            {% if error %}
-                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        <div class="form-wrapper">
+            {% if app.request.query.get('destination') %}
+                <p class="auth-hint">Connectez-vous ou créez un compte pour planifier votre voyage à {{ app.request.query.get('destination') }}.</p>
             {% endif %}
+            
+            <form method="post" class="trip-form">
+                {% if error %}
+                    <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                {% endif %}
 
-            {% if app.user %}
-                <div class="mb-3">
-                    Connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnexion</a>
+                {% if app.user %}
+                    <div class="mb-3">
+                        Connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnexion</a>
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="username">Adresse e-mail</label>
+                    <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
                 </div>
-            {% endif %}
 
-            <div class="form-group">
-                <label for="username">Adresse e-mail</label>
-                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-            </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+                </div>
 
-            <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-            </div>
-
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
 
-        {#
+                {#
             Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
             See https://symfony.com/doc/current/security/remember_me.html
 
@@ -44,11 +48,11 @@
             </div>
         #}
 
-            <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Se connecter</button>
-            </div>
-            <a href="{{ path('app_register') }}" class="auth-link">Pas encore inscrit ?</a>
-        </form>
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Se connecter</button>
+                </div>
+            </form>
+            <a href="{{ path('app_register', {'destination': app.request.query.get('destination')}) }}" class="auth-link">Pas encore inscrit ?</a>
+        </div>
     </div>
-</div>
 {% endblock %}
