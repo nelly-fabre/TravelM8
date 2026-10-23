@@ -37,15 +37,19 @@
                             <span>{{ item.step.stepEndDate | date('d/m/Y') }}</span>
                         </div>
                         {% if item.weather %}
-                            <div class="step-card__weather">
-                                <span>🌡️ {{ item.weather.temperature | round }}°C</span>
-                                <span>{{ item.weather.description }}</span>
-                            </div>
-                        {% endif %}
+                        <div class="step-card__weather">
+                            <span>🌡️ {{ item.weather.temperature | round }}°C</span>
+                            <span>{{ item.weather.description }}</span>
+                        </div>
+                    {% else %}
+                        <div class="step-card__weather step-card__weather--unavailable">
+                            <span>Météo non disponible pour cette destination</span>
+                        </div>
+                    {% endif %}
                         <form method="post" action="{{ path('app_step_delete', {'id': item.step.id}) }}" class="step-card__delete">
                             <a href="{{ path('app_step_edit', {'id': item.step.id}) }}" class="btn btn-secondary">Modifier</a>
                             <input type="hidden" name="_token" value="{{ csrf_token('delete-step' ~ item.step.id) }}">
-                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Supprimer cette étape ?')">Supprimer cette étape</button>
+                            <button type="submit" class="btn btn-outline-danger" data-confirm-message="Supprimer cette étape ?">Supprimer</button>
                         </form>
                     </div>
                 {% endfor %}
@@ -55,28 +59,34 @@
                 <p>Aucune étape planifiée pour ce voyage.</p>
             </div>
         {% endif %}
+        <div class="trip-detail-steps__footer">
         <a href="{{ path('app_step_new', {'id': trip.id}) }}" class="btn btn-primary">Ajouter une étape</a>
+        </div>
     </div>
 
-    {% if trip.checklistItems is not empty %}
-        <div class="trip-detail-checklist">
+    <div class="trip-detail-checklist">
+        <div class="trip-detail-checklist__header">
             <h2>Checklist</h2>
-            <div class="checklist-list">
-                {% for item in trip.checklistItems %}
-                    <div class="checklist-item">
-                        <input type="checkbox" {% if item.checklistItemDone %}checked{% endif %} disabled>
-                        <span>{{ item.checklistItemLabel }}</span>
-                    </div>
-                {% endfor %}
-            </div>
         </div>
-    {% endif %}
+
+        <form method="post" action="{{ path('app_checklist_new', {'id': trip.id}) }}" class="checklist-add">
+            <input type="text" name="label" class="form-control" placeholder="ex: Passeport, adaptateur prise..." required>
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+
+        <ul class="checklist-list" id="checklist-list">
+                {% for item in trip.checklistItems %}
+                    {{ include('trip/_checklist_item.html.twig', {'item': item}) }}
+                {% endfor %}
+        </ul>
+    </div>
 
     <div class="trip-detail-footer">
         <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" class="trip-delete-form">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trip.id) }}">
-            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer ce voyage</button>
         </form>
     </div>
 </div>
+<script src="/js/checklist.js" defer></script>
 {% endblock %}

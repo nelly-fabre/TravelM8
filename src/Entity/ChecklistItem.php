@@ -14,10 +14,10 @@ class ChecklistItem
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $ChecklistItemLabel = null;
+    private ?string $checklistItemLabel = null;
 
     #[ORM\Column]
-    private ?bool $ChecklistItemDone = null;
+    private bool $checklistItemDone = false;
 
     #[ORM\ManyToOne(inversedBy: 'checklistItems')]
     private ?Trip $trip = null;
@@ -32,24 +32,24 @@ class ChecklistItem
 
     public function getChecklistItemLabel(): ?string
     {
-        return $this->ChecklistItemLabel;
+        return $this->checklistItemLabel;
     }
 
-    public function setChecklistItemLabel(string $ChecklistItemLabel): static
+    public function setChecklistItemLabel(string $checklistItemLabel): static
     {
-        $this->ChecklistItemLabel = $ChecklistItemLabel;
+        $this->checklistItemLabel = $checklistItemLabel;
 
         return $this;
     }
 
-    public function isChecklistItemDone(): ?bool
+    public function isChecklistItemDone(): bool
     {
-        return $this->ChecklistItemDone;
+        return $this->checklistItemDone;
     }
 
-    public function setChecklistItemDone(bool $ChecklistItemDone): static
+    public function setChecklistItemDone(bool $checklistItemDone): static
     {
-        $this->ChecklistItemDone = $ChecklistItemDone;
+        $this->checklistItemDone = $checklistItemDone;
 
         return $this;
     }

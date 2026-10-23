@@ -16,7 +16,7 @@
         
         <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" style="display: inline;">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ trip.id) }}">
-            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
+            <button type="submit" class="btn btn-danger" data-confirm-message="Supprimer ce voyage et toutes ses étapes ?">Supprimer</button>
         </form>
     </div>
 </div>

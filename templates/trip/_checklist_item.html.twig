@@ -1,0 +1,11 @@
+<li class="checklist-item{% if item.checklistItemDone %} checklist-item--done{% endif %}">
+    <form method="post" action="{{ path('app_checklist_toggle', {'id': item.id}) }}" class="checklist-item__toggle">
+        <input type="hidden" name="_token" value="{{ csrf_token('toggle-checklist' ~ item.id) }}">
+        <button type="submit" class="checklist-item__check" aria-label="Cocher">{{ item.checklistItemDone ? '✓' : '' }}</button>
+    </form>
+    <span class="checklist-item__label">{{ item.checklistItemLabel }}</span>
+    <form method="post" action="{{ path('app_checklist_delete', {'id': item.id}) }}" class="checklist-item__delete-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-checklist' ~ item.id) }}">
+        <button type="submit" class="checklist-item__delete" aria-label="Supprimer">✕</button>
+    </form>
+</li>

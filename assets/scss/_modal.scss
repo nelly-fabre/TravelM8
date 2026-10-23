@@ -1,0 +1,44 @@
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 27, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.2s,
+        visibility 0.2s;
+    z-index: 1000;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &__box {
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: 2rem;
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+    }
+
+    &__message {
+        color: var(--color-muted);
+        margin: 0 0 1.5rem;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.75rem;
+
+        button {
+            flex: 1;
+        }
+    }
+}
