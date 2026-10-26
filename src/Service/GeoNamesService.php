@@ -84,6 +84,8 @@ class GeoNamesService
                 'name' => $place['name'],
                 'country' => $place['countryName'] ?? '',
                 'label' => $place['name'] . ($place['countryName'] ? ', ' . $place['countryName'] : ''),
+                'latitude' => (float) ($place['lat'] ?? 0),
+                'longitude' => (float) ($place['lng'] ?? 0),
             ];
         }
 

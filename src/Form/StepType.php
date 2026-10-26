@@ -41,6 +41,8 @@ class StepType extends AbstractType
                 'label' => 'Date de fin',
                 'widget' => 'single_text',
             ])
+            ->add('locationLatitude', HiddenType::class, ['mapped' => false, 'required' => false])
+            ->add('locationLongitude', HiddenType::class, ['mapped' => false, 'required' => false])
         ;
     }
 

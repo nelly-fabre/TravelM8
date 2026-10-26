@@ -41,9 +41,17 @@ final class StepController extends AbstractController
                 $location = new Location();
                 $location->setLocationName($name);
                 $location->setLocationCountry($country);
-                $location->setLocationLatitude(0);
-                $location->setLocationLongitude(0);
+                $location->setLocationLatitude(0.0);
+                $location->setLocationLongitude(0.0);
                 $entityManager->persist($location);
+            }
+
+            $latitude = (float) $form->get('locationLatitude')->getData();
+            $longitude = (float) $form->get('locationLongitude')->getData();
+
+            if ($latitude !== 0.0 || $longitude !== 0.0) {
+                $location->setLocationLatitude($latitude);
+                $location->setLocationLongitude($longitude);
             }
 
             $step->setLocation($location);
@@ -76,6 +84,8 @@ final class StepController extends AbstractController
             $form->get('locationCountry')->setData($step->getLocation()?->getLocationCountry());
         }
 
+        $form->get('locationLatitude')->setData($step->getLocation()?->getLocationLatitude());
+        $form->get('locationLongitude')->setData($step->getLocation()?->getLocationLongitude());
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -91,9 +101,17 @@ final class StepController extends AbstractController
                 $location = new Location();
                 $location->setLocationName($name);
                 $location->setLocationCountry($country);
-                $location->setLocationLatitude(0);
+                $location->setLocationLatitude(0.0);
                 $location->setLocationLongitude(0);
                 $entityManager->persist($location);
+            }
+
+            $latitude = (float) $form->get('locationLatitude')->getData();
+            $longitude = (float) $form->get('locationLongitude')->getData();
+
+            if ($latitude !== 0.0 || $longitude !== 0.0) {
+                $location->setLocationLatitude($latitude);
+                $location->setLocationLongitude($longitude);
             }
 
             $step->setLocation($location);

@@ -3,10 +3,17 @@
     if (!input) return;
 
     const endpoint = input.dataset.endpoint;
+    if (!endpoint) return;
+
     const countryField = document.querySelector(
         'input[name="step[locationCountry]"]',
     );
-    if (!endpoint) return;
+    const latField = document.querySelector(
+        'input[name="step[locationLatitude]"]',
+    );
+    const lngField = document.querySelector(
+        'input[name="step[locationLongitude]"]',
+    );
 
     const list = document.createElement("ul");
     list.className = "autocomplete-list";
@@ -41,9 +48,9 @@
                 li.textContent = city.label;
                 li.addEventListener("click", () => {
                     input.value = city.name;
-                    if (countryField) {
-                        countryField.value = city.country;
-                    }
+                    if (countryField) countryField.value = city.country;
+                    if (latField) latField.value = city.latitude;
+                    if (lngField) lngField.value = city.longitude;
                     clearList();
                 });
                 list.appendChild(li);
@@ -51,7 +58,6 @@
         }, 300);
     });
 
-    // Fermer la liste si on clique ailleurs
     document.addEventListener("click", (event) => {
         if (!input.parentNode.contains(event.target)) {
             clearList();
