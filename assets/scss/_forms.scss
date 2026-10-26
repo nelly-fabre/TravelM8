@@ -116,6 +116,10 @@
     }
 }
 
+.autocomplete-list:empty {
+    display: none;
+}
+
 .btn-danger {
     background: #e74c3c;
     color: var(--color-surface);

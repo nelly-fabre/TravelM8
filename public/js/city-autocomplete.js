@@ -15,6 +15,10 @@
         'input[name="step[locationLongitude]"]',
     );
 
+    const cityField = document.getElementById("city-name");
+    const forecastLat = document.getElementById("lat");
+    const forecastLon = document.getElementById("lon");
+
     const list = document.createElement("ul");
     list.className = "autocomplete-list";
     input.parentNode.appendChild(list);
@@ -51,6 +55,9 @@
                     if (countryField) countryField.value = city.country;
                     if (latField) latField.value = city.latitude;
                     if (lngField) lngField.value = city.longitude;
+                    if (cityField) cityField.value = city.name;
+                    if (forecastLat) forecastLat.value = city.latitude;
+                    if (forecastLon) forecastLon.value = city.longitude;
                     clearList();
                 });
                 list.appendChild(li);
