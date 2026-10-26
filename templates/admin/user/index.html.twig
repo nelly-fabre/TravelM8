@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Utilisateurs - Admin{% endblock %}
+
+{% block body %}
+    <div class="trips-container">
+        <div class="trips-header">
+            <h1>Utilisateurs</h1>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <p class="alert alert-success">{{ message }}</p>
+        {% endfor %}
+
+        <table class="admin-table">
+            <thead>
+                <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.userName }}</td>
+                        <td>{{ user.userEmail }}</td>
+                        <td>{{ user.role ? user.role.roleName : '—' }}</td>
+                        <td class="admin-table__actions">
+                            <a href="{{ path('app_admin_user_edit', {'id': user.id}) }}" class="btn btn-secondary">Modifier</a>
+                            <form method="post" action="{{ path('app_admin_user_anonymize', {'id': user.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('anonymize-user' ~ user.id) }}">
+                                <button type="submit" class="btn btn-outline-danger" data-confirm-message="Anonymiser cet utilisateur ? Cette action est irréversible.">Anonymiser</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

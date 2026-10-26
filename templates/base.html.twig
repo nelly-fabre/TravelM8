@@ -26,6 +26,9 @@
                 </button>
 
                 <div class="navbar__menu" id="navbar-menu">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_admin_user_index') }}" class="navbar__link">Tableau de bord</a>
+                    {% endif %}
                     {% if app.user %}
                         <a href="#" class="navbar__link">Mon profil</a>
                         <a href="{{ path('app_trip_index') }}" class="navbar__link">Mes voyages</a>
