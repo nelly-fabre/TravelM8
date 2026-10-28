@@ -6,6 +6,7 @@
     <div class="trips-container">
         <div class="trips-header">
             <h1>Tableau de bord</h1>
+            <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary">Gérer les utilisateurs</a>
         </div>
 
         <div class="stats-grid">
@@ -22,7 +23,104 @@
                 <span class="stat-card__value">{{ averageTripsPerUser|number_format(1, ',', ' ') }}</span>
             </div>
         </div>
-
-        <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary">Gérer les utilisateurs</a>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h2>Nouveaux utilisateurs par mois</h2>
+                <div class="chart-card__canvas">
+                    <canvas id="usersChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h2>Voyages créés par mois</h2>
+                <div class="chart-card__canvas">
+                    <canvas id="tripsChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="chart-card top-cities">
+            <h2>Top 10 des villes les plus choisies</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th class="top-cities__rank">#</th>
+                        <th>Ville</th>
+                        <th>Pays</th>
+                        <th class="top-cities__total">Étapes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for city in topCities %}
+                        <tr>
+                            <td class="top-cities__rank">
+                                <span class="top-cities__badge">{{ loop.index }}</span>
+                            </td>
+                            <td>{{ city.name }}</td>
+                            <td>{{ city.country }}</td>
+                            <td class="top-cities__total">{{ city.total }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4">Aucune étape pour le moment.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+    new Chart(document.getElementById('usersChart'), {
+        type: 'line',
+        data: {
+            labels: {{ userLabels|json_encode|raw }},
+            datasets: [{
+                label: 'Nouveaux utilisateurs',
+                data: {{ userValues|json_encode|raw }},
+                borderColor: '#2f5fee',
+                tension: 0.3
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: (context) => `${context.dataset.label} : ${Math.round(context.parsed.y)}`
+                    }
+                }
+            }
+        }
+    });
+    new Chart(document.getElementById('tripsChart'), {
+        type: 'line',
+        data: { 
+            labels: {{ tripLabels|json_encode|raw }}, 
+            datasets: [{ label: 'Voyages créés', data: {{ tripValues|json_encode|raw }}, 
+            borderColor: '#2f5fee', 
+            tension: 0.3 }]
+         },
+         options: {
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: (context) => `${context.dataset.label} : ${Math.round(context.parsed.y)}`
+                    }
+                }
+            }
+        }
+    });
+</script>
 {% endblock %}

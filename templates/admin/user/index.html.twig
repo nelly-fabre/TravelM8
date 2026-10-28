@@ -5,7 +5,8 @@
 {% block body %}
     <div class="trips-container">
         <div class="trips-header">
-            <h1>Utilisateurs</h1>
+            <h1>Gestion des utilisateurs</h1>
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">Tableau de bord</a>
         </div>
 
         {% for message in app.flashes('success') %}

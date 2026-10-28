@@ -23,11 +23,49 @@ final class AdminDashboardController extends AbstractController
 
         $averageTripsPerUser = $userCount > 0 ? round($tripCount / $userCount, 1) : 0;
 
+        $userDates = array_map(
+            fn(array $row) => new \DateTimeImmutable($row['createdAt']),
+            $userRepository->createQueryBuilder('u')->select('u.createdAt')->getQuery()->getScalarResult()
+        );
+        $tripDates = array_map(
+            fn(array $row) => new \DateTimeImmutable($row['createdAt']),
+            $tripRepository->createQueryBuilder('t')->select('t.createdAt')->getQuery()->getScalarResult()
+        );
+
+        $usersByMonth = $this->countByMonth($userDates);
+        $tripsByMonth = $this->countByMonth($tripDates);
+
+        $topCities = $stepRepository->createQueryBuilder('s')
+            ->select('l.locationName AS name, l.locationCountry AS country, COUNT(s.id) AS total')
+            ->join('s.location', 'l')
+            ->groupBy('l.id')
+            ->orderBy('total', 'DESC')
+            ->setMaxResults(10)
+            ->getQuery()
+            ->getArrayResult();
+
         return $this->render('admin/dashboard/index.html.twig', [
             'userCount' => $userCount,
             'tripCount' => $tripCount,
             'stepCount' => $stepCount,
             'averageTripsPerUser' => $averageTripsPerUser,
+            'userLabels' => array_keys($usersByMonth),
+            'userValues' => array_values($usersByMonth),
+            'tripLabels' => array_keys($tripsByMonth),
+            'tripValues' => array_values($tripsByMonth),
+            'topCities' => $topCities,
         ]);
+    }
+
+    private function countByMonth(array $dates): array
+    {
+        $counts = [];
+        foreach ($dates as $date) {
+            $key = $date->format('Y-m');
+            $counts[$key] = ($counts[$key] ?? 0) + 1;
+        }
+        ksort($counts);
+
+        return $counts;
     }
 }
