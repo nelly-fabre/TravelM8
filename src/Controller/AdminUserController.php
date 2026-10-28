@@ -17,10 +17,31 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class AdminUserController extends AbstractController
 {
     #[Route('', name: 'app_admin_user_index', methods: ['GET'])]
-    public function index(UserRepository $userRepository): Response
+    public function index(Request $request, UserRepository $userRepository): Response
     {
+        $search = trim($request->query->getString('q'));
+        $sort = $request->query->getString('sort', 'userName');
+        $direction = strtoupper($request->query->getString('direction', 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
+
+        // Sort fields mapping to database columns
+        $allowedSorts = ['userName' => 'u.userName', 'role' => 'r.roleName'];
+        $sortField = $allowedSorts[$sort] ?? 'u.userName';
+
+        $qb = $userRepository->createQueryBuilder('u')
+            ->leftJoin('u.role', 'r')
+            ->addSelect('r')
+            ->orderBy($sortField, $direction);
+
+        if ($search !== '') {
+            $qb->andWhere('u.userName LIKE :q OR u.userEmail LIKE :q')
+                ->setParameter('q', '%' . $search . '%');
+        }
+
         return $this->render('admin/user/index.html.twig', [
-            'users' => $userRepository->findAll(),
+            'users' => $qb->getQuery()->getResult(),
+            'search' => $search,
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
 

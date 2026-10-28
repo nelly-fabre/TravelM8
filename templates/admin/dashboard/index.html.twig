@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Admin{% endblock %}
+
+{% block body %}
+    <div class="trips-container">
+        <div class="trips-header">
+            <h1>Tableau de bord</h1>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-card__label">Utilisateurs</span>
+                <span class="stat-card__value">{{ userCount }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__label">Voyages totaux créés</span>
+                <span class="stat-card__value">{{ tripCount }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__label">Voyages par utilisateur (moyenne)</span>
+                <span class="stat-card__value">{{ averageTripsPerUser|number_format(1, ',', ' ') }}</span>
+            </div>
+        </div>
+
+        <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary">Gérer les utilisateurs</a>
+    </div>
+{% endblock %}
