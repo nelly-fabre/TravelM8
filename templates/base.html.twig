@@ -30,7 +30,7 @@
                         <a href="{{ path('app_admin_dashboard') }}" class="navbar__link">Tableau de bord</a>
                     {% endif %}
                     {% if app.user %}
-                        <a href="#" class="navbar__link">Mon profil</a>
+                        <a href="{{ path('app_profile') }}" class="navbar__link">Mon profil</a>
                         <a href="{{ path('app_trip_index') }}" class="navbar__link">Mes voyages</a>
                         <a href="{{ path('app_logout') }}" class="navbar__link navbar__link--logout">Déconnexion</a>
                     {% else %}

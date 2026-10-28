@@ -23,7 +23,7 @@ class StepType extends AbstractType
                 'label' => 'Destination',
                 'mapped' => false,
                 'attr' => [
-                    'placeholder' => 'ex: Paris, Japon...',
+                    'placeholder' => 'ex: Paris, Jakarta...',
                     'autocomplete' => 'off',
                     'class' => 'form-control city-autocomplete',
                     'data-endpoint' => '/search/cities',

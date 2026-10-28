@@ -99,3 +99,16 @@ button {
         text-decoration: underline;
     }
 }
+
+// profile page
+.profile-danger {
+    margin-top: 2rem;
+    border-color: #e74c3c;
+    text-align: center;
+
+    h2 {
+        font-size: 1.1rem;
+        color: var(--color-ink);
+        margin: 0 0 0.5rem;
+    }
+}
