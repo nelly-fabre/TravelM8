@@ -1,3 +1,4 @@
+// Checklist section
 .trip-detail-checklist {
     margin-bottom: 2rem;
 
@@ -8,12 +9,14 @@
     }
 }
 
+// Add-item form
 .checklist-add {
     display: flex;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
 }
 
+// Checklist items list
 .checklist-list {
     list-style: none;
     padding: 0;
@@ -36,6 +39,7 @@
         margin: 0;
     }
 
+    // Checkbox-like toggle button
     &__check {
         width: 1.5rem;
         height: 1.5rem;
@@ -52,6 +56,7 @@
         color: var(--color-ink);
     }
 
+    // Delete icon button
     &__delete {
         background: none;
         border: none;
@@ -60,6 +65,7 @@
         font-size: 1rem;
     }
 
+    // Completed item
     &--done &__label {
         text-decoration: line-through;
         color: var(--color-muted);

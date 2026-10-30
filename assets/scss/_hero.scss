@@ -1,4 +1,17 @@
+// Hero section
+// Theme-dependent values
+:root {
+    --hero-image: url("/img/hero_bg.webp");
+    --hero-veil: 251, 250, 248;
+}
+
+:root[data-theme="dark"] {
+    --hero-image: url("/img/hero_bg_dark.webp");
+    --hero-veil: 20, 22, 27;
+}
+
 .hero {
+    background-image: var(--hero-image);
     background-size: cover;
     background-position: center 70%;
     background-repeat: no-repeat;
@@ -12,13 +25,14 @@
     overflow: hidden;
 }
 
+// Overlay: full veil on mobile, gradient on desktop
 .hero__overlay {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(251, 250, 248, 0.6);
+    background: rgba(var(--hero-veil), 0.6);
     pointer-events: none;
 }
 
@@ -26,9 +40,9 @@
     .hero__overlay {
         background: linear-gradient(
             to right,
-            var(--color-surface) 0%,
-            rgba(251, 250, 248, 0.92) 10%,
-            rgba(251, 250, 248, 0) 60%
+            rgb(var(--hero-veil)) 0%,
+            rgba(var(--hero-veil), 0.92) 10%,
+            rgba(var(--hero-veil), 0) 60%
         );
     }
 }
@@ -39,6 +53,7 @@
     max-width: 600px;
 }
 
+// Hero title, with the accent word in primary color
 .hero h1 {
     font-size: 1.8rem;
     font-weight: 700;
@@ -63,31 +78,15 @@
     margin-bottom: 4rem;
 }
 
+// Destination search bar
 .search-bar {
     display: flex;
     gap: 0.5rem;
     margin-top: 2rem;
     position: relative;
-
-    input {
-        flex: 1;
-        padding: 0.75rem 1rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        font-size: 1rem;
-        background: var(--color-surface);
-        color: var(--color-ink);
-
-        &::placeholder {
-            color: var(--color-muted);
-        }
-    }
-
-    button {
-        padding: 0.75rem 1.5rem;
-    }
 }
 
+// Card showing the next trip, displayed above the hero content
 .hero__next-trip {
     background: var(--color-surface);
     border: 1px solid var(--color-border);

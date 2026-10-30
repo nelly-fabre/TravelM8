@@ -1,0 +1,65 @@
+// Base button: one size for every button in the app
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+    margin: 0;
+}
+
+// Primary action (filled blue)
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-surface);
+
+    &:hover {
+        background: var(--color-primary-dark);
+    }
+}
+
+// Secondary action (outlined)
+.btn-secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-border);
+
+    &:hover {
+        background: var(--color-surface-alt);
+    }
+}
+
+// Destructive action (filled red)
+.btn-danger {
+    background: #e74c3c;
+    color: var(--color-surface);
+
+    &:hover {
+        background: #c0392b;
+    }
+}
+
+// Destructive action (outlined red)
+.btn-outline-danger {
+    background: transparent;
+    color: #e74c3c;
+    border-color: #e74c3c;
+
+    &:hover {
+        background: rgba(231, 76, 60, 0.08);
+    }
+}

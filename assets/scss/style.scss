@@ -1,20 +1,24 @@
+// Partials (order matters: base first, then components, then pages)
 @use "variables" as *;
+@use "buttons" as *;
 @use "navbar" as *;
 @use "hero" as *;
 @use "features" as *;
 @use "destinations" as *;
 @use "footer" as *;
 @use "auth" as *;
-@use "trips" as *;
 @use "forms" as *;
+@use "trips" as *;
 @use "steps" as *;
 @use "checklist" as *;
-@use "modal" as *;
 @use "weather" as *;
+@use "modal" as *;
 @use "admin" as *;
 
+// Web fonts
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
 
+// Global reset and base typography
 * {
     box-sizing: border-box;
 }
@@ -47,41 +51,9 @@ a {
     text-decoration: none;
 }
 
-button {
-    font-family: var(--font-body);
-}
-
+// Form elements inherit the body font
+button,
 input,
 textarea {
     font-family: var(--font-body);
-}
-
-.btn {
-    padding: 0.7rem 1.2rem;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.2s ease;
-
-    &-primary {
-        background: var(--color-primary);
-        color: var(--color-surface);
-        border: none;
-
-        &:hover {
-            background: var(--color-primary-dark);
-        }
-    }
-
-    &:hover {
-        border-color: var(--color-primary);
-    }
-}
-
-.wrapper {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 2rem;
 }

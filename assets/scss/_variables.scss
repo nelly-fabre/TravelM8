@@ -1,19 +1,4 @@
-:root {
-    --color-primary: #183fb4;
-    --color-primary-dark: #102370;
-    --color-primary-light: #d2daeb;
-    --color-ink: #14161b;
-    --color-muted: #4e5258;
-    --color-surface: #fbfaf8;
-    --color-surface-alt: #f5f7fb;
-    --color-border: #e4e7ec;
-    --radius-lg: 20px;
-    --radius-md: 12px;
-    --shadow-card: 0 8px 24px rgba(16, 19, 26, 0.06);
-    --font-display: "Plus Jakarta Sans", sans-serif;
-    --font-body: "Inter", sans-serif;
-}
-
+// Design tokens: SCSS variables (compile-time)
 $color-primary: #2f5fee;
 $color-primary-dark: #1e3fc7;
 $color-ink: #14161b;
@@ -26,3 +11,41 @@ $radius-md: 12px;
 $shadow-card: 0 8px 24px rgba(16, 19, 26, 0.06);
 $font-display: "Plus Jakarta Sans", sans-serif;
 $font-body: "Inter", sans-serif;
+
+// Light theme: default CSS custom properties
+:root {
+    --color-primary: #{$color-primary};
+    --color-primary-dark: #{$color-primary-dark};
+    --color-ink: #{$color-ink};
+    --color-muted: #{$color-muted};
+    --color-surface: #{$color-surface};
+    --color-surface-alt: #{$color-surface-alt};
+    --color-border: #{$color-border};
+    --radius-lg: #{$radius-lg};
+    --radius-md: #{$radius-md};
+    --shadow-card: #{$shadow-card};
+    --font-display: #{$font-display};
+    --font-body: #{$font-body};
+}
+
+// Dark theme, when chosen explicitly with the toggle
+:root[data-theme="dark"] {
+    --color-surface: #0f1a33;
+    --color-surface-alt: #16243f;
+    --color-ink: #f2f3f5;
+    --color-muted: #9aa3b2;
+    --color-border: #22345a;
+    --color-primary-dark: #4a74ff;
+}
+
+// Follow the system preference when no choice is saved
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --color-surface: #0f1a33;
+        --color-surface-alt: #16243f;
+        --color-ink: #f2f3f5;
+        --color-muted: #9aa3b2;
+        --color-border: #22345a;
+        --color-primary-dark: #4a74ff;
+    }
+}

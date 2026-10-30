@@ -1,3 +1,4 @@
+// Admin tables
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -19,6 +20,7 @@
     }
 }
 
+// Sortable column headers
 .admin-sort {
     display: inline-flex;
     align-items: center;
@@ -46,6 +48,7 @@
     }
 }
 
+// Search bar with reset button
 .admin-search {
     display: flex;
     gap: 0.5rem;
@@ -77,6 +80,7 @@
     }
 }
 
+// Dashboard stat cards
 .stats-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -110,8 +114,7 @@
     }
 }
 
-//graphics
-
+// Charts
 .charts-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -142,7 +145,7 @@
     }
 }
 
-//Top 10 cities
+// Top 10 tables (cities and countries)
 .top-cities {
     margin-bottom: 2rem;
 
@@ -172,9 +175,10 @@
         color: var(--color-surface);
         font-size: 0.85rem;
         font-weight: 700;
-    }
 
-    tbody tr:nth-child(-n + 3) .top-cities__badge {
-        background: var(--color-primary-dark);
+        // Highlight the top 3 positions
+        tbody tr:nth-child(-n + 3) & {
+            background: var(--color-primary-dark);
+        }
     }
 }

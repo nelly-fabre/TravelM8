@@ -1,3 +1,4 @@
+// Trip steps section
 .trip-detail-steps {
     margin-bottom: 2rem;
 }
@@ -22,6 +23,7 @@
     gap: 1rem;
 }
 
+// Step card
 .step-card {
     background: var(--color-primary-light);
     border: 1px solid var(--color-border);
@@ -53,6 +55,7 @@
     font-size: 0.9rem;
 }
 
+// Weather block inside a step card
 .step-card__weather {
     margin-top: 0.75rem;
     padding-top: 0.75rem;
@@ -68,6 +71,7 @@
     color: var(--color-muted);
 }
 
+// Edit and delete actions
 .step-card__actions,
 .step-card__delete {
     display: flex;
@@ -75,6 +79,7 @@
     justify-content: flex-end;
 }
 
+// Mobile: buttons share the row equally
 @media (max-width: 860px) {
     .step-card__actions .btn,
     .step-card__delete .btn {

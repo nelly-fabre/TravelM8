@@ -4,6 +4,12 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}TravelM8{% endblock %}</title>
+        <script>
+            (() => {
+                const saved = localStorage.getItem("theme");
+                if (saved) document.documentElement.setAttribute("data-theme", saved);
+            })();
+        </script>
         <link rel="stylesheet" href="{{ asset('css/style.min.css') }}">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         {% block stylesheets %}{% endblock %}
@@ -26,6 +32,9 @@
                 </button>
 
                 <div class="navbar__menu" id="navbar-menu">
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
+                        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                    </button>
                     {% if is_granted('ROLE_ADMIN') %}
                         <a href="{{ path('app_admin_dashboard') }}" class="navbar__link">Tableau de bord</a>
                     {% endif %}
@@ -54,6 +63,7 @@
             </div>
         </div>
 
+        <script src="/js/theme-toggle.js" defer></script>
         <script src="/js/confirm-modal.js" defer></script>
         <script>
             (() => {

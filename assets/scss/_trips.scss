@@ -1,4 +1,4 @@
-// Liste des voyages
+// Trip list page
 .trips-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -99,11 +99,23 @@
     }
 }
 
-// Page détail du voyage
+// Trip detail page
 .trip-detail-container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+// Steps and checklist side by side on desktop
+.trip-detail-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+
+    @media (min-width: 861px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .trip-detail-header {
@@ -129,11 +141,25 @@
     }
 }
 
+// Header action buttons share the same height
 .trip-detail-header__actions {
     display: flex;
+    align-items: stretch;
     gap: 0.5rem;
+
+    .btn,
+    .trip-delete-form,
+    .trip-delete-form .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        margin: 0;
+        box-sizing: border-box;
+    }
 }
 
+// Mobile: header stacks vertically, actions fill the row
 @media (max-width: 860px) {
     .trip-detail-header {
         flex-direction: column;
@@ -166,6 +192,7 @@
     &:hover {
         transform: scale(1.2);
     }
+
     i {
         font-size: 1.8rem;
     }
@@ -179,5 +206,4 @@
 
 .trip-delete-form {
     display: flex;
-    justify-content: flex-end;
 }

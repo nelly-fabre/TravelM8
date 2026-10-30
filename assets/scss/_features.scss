@@ -1,14 +1,13 @@
+// Feature cards row, overlapping the hero
 .feature-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 1rem;
     padding: 2rem;
-    margin-top: -50px;
+    margin: -50px auto 0;
     position: relative;
     z-index: 10;
     max-width: 1400px;
-    margin-left: auto;
-    margin-right: auto;
 }
 
 .feature-card {
@@ -30,6 +29,7 @@
         box-shadow: 0 12px 32px rgba(47, 95, 238, 0.15);
     }
 
+    // Disabled feature (coming soon)
     &--soon {
         background: var(--color-muted);
         border-color: var(--color-muted);

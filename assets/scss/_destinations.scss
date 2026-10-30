@@ -1,3 +1,4 @@
+// Destinations section
 .destinations {
     padding: 4rem 2rem;
     max-width: 1400px;
@@ -12,14 +13,13 @@
     }
 }
 
+// Destination cards grid: 2 columns on mobile and tablet, 4 on desktop
 .destinations-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-}
 
-@media (min-width: 1024px) {
-    .destinations-grid {
+    @media (min-width: 1024px) {
         grid-template-columns: repeat(4, 1fr);
     }
 }
@@ -51,8 +51,7 @@
     }
 
     h3 {
-        margin: 1rem;
-        margin-bottom: 0.5rem;
+        margin: 1rem 1rem 0.5rem;
         font-size: 1rem;
         color: var(--color-ink);
     }
