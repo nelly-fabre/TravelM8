@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\TripRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 
@@ -46,6 +47,12 @@ class Trip
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $tripStartDate = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $tripEndDate = null;
 
     public function __construct()
     {
@@ -185,6 +192,30 @@ class Trip
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getTripStartDate(): ?\DateTimeImmutable
+    {
+        return $this->tripStartDate;
+    }
+
+    public function setTripStartDate(\DateTimeImmutable $tripStartDate): static
+    {
+        $this->tripStartDate = $tripStartDate;
+
+        return $this;
+    }
+
+    public function getTripEndDate(): ?\DateTimeImmutable
+    {
+        return $this->tripEndDate;
+    }
+
+    public function setTripEndDate(\DateTimeImmutable $tripEndDate): static
+    {
+        $this->tripEndDate = $tripEndDate;
 
         return $this;
     }

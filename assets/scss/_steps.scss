@@ -108,3 +108,8 @@
 .trip-detail-steps__footer {
     margin-top: 1.5rem;
 }
+
+.is-past {
+    opacity: 0.5;
+    filter: grayscale(0.6);
+}

@@ -41,7 +41,7 @@ final class HomeController extends AbstractController
 
         $nextTrip = null;
         if ($this->getUser()) {
-            $trips = $tripRepository->findBy(['user' => $this->getUser()], ['id' => 'DESC']);
+            $nextTrip = $this->getUser() ? $tripRepository->findNextTrip($this->getUser()) : null;
             if (!empty($trips)) {
                 $nextTrip = $trips[0];
             }

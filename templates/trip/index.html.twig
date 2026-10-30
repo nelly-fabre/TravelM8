@@ -3,46 +3,50 @@
 {% block title %}Mes voyages - TravelM8{% endblock %}
 
 {% block body %}
-<div class="trips-container">
-    <div class="trips-header">
-        <h1>Mes voyages</h1>
-        <a href="{{ path('app_trip_new') }}" class="btn btn-primary">Créer un voyage</a>
-    </div>
-
-    {% if trips is empty %}
-        <div class="empty-state">
-            <p>Aucun voyage pour le moment.</p>
-            <a href="{{ path('app_trip_new') }}" class="btn btn-primary">Créer votre premier voyage</a>
+    <div class="trips-container">
+        <div class="trips-header">
+            <h1>Mes voyages</h1>
+            <a href="{{ path('app_trip_new') }}" class="btn btn-primary">Créer un voyage</a>
         </div>
-    {% else %}
-        <div class="trips-grid">
-            {% for trip in trips %}
-                <div class="trip-card">
-                    <div class="trip-card__header">
-                        <h2 class="trip-card__title">{{ trip.tripName }}</h2>
-                    </div>
-                    
-                    <div class="trip-card__content">
-                        <div class="trip-card__info">
-                            <span class="trip-card__label">Voyageurs</span>
-                            <span class="trip-card__value">{{ trip.tripPeopleCount }}</span>
+
+        {% if trips is empty %}
+            <div class="empty-state">
+                <p>Aucun voyage pour le moment.</p>
+                <a href="{{ path('app_trip_new') }}" class="btn btn-primary">Créer votre premier voyage</a>
+            </div>
+        {% else %}
+            <div class="trips-grid">
+                {% for trip in trips %}
+                    {% set isPast = trip.tripEndDate < date('today') %}
+                    <div class="trip-card{% if isPast %} is-past{% endif %}">
+                        <div class="trip-card__header">
+                            <h2 class="trip-card__title">{{ trip.tripName }}</h2>
+                            <p class="trip-card__dates">
+                                {{ trip.tripStartDate|date('d/m/Y') }} → {{ trip.tripEndDate|date('d/m/Y') }}
+                            </p>
                         </div>
-                        
-                        {% if trip.tripPlannedBudget %}
+                    
+                        <div class="trip-card__content">
                             <div class="trip-card__info">
-                                <span class="trip-card__label">Budget</span>
-                                <span class="trip-card__value">{{ trip.tripPlannedBudget | number_format(2, ',', ' ') }} €</span>
+                                <span class="trip-card__label">Voyageurs</span>
+                                <span class="trip-card__value">{{ trip.tripPeopleCount }}</span>
                             </div>
-                        {% endif %}
-                    </div>
+                        
+                            {% if trip.tripPlannedBudget %}
+                                <div class="trip-card__info">
+                                    <span class="trip-card__label">Budget</span>
+                                    <span class="trip-card__value">{{ trip.tripPlannedBudget|number_format(2, ',', ' ') }} €</span>
+                                </div>
+                            {% endif %}
+                        </div>
 
-                    <div class="trip-card__actions">
-                        <a href="{{ path('app_trip_show', {'id': trip.id}) }}" class="btn btn-secondary">Voir</a>
-                        <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-secondary">Éditer</a>
+                        <div class="trip-card__actions">
+                            <a href="{{ path('app_trip_show', {'id': trip.id}) }}" class="btn btn-secondary">Voir</a>
+                            <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-secondary">Éditer</a>
+                        </div>
                     </div>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}

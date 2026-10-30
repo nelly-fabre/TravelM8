@@ -4,8 +4,8 @@ namespace App\Form;
 
 use App\Entity\Trip;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -31,6 +31,14 @@ class TripType extends AbstractType
                 'label' => 'Budget prévu (optionnel)',
                 'required' => false,
                 'attr' => ['placeholder' => '1000', 'type' => 'number', 'step' => '0.01']
+            ])
+            ->add('tripStartDate', DateType::class, [
+                'label' => 'Date de début',
+                'widget' => 'single_text',
+            ])
+            ->add('tripEndDate', DateType::class, [
+                'label' => 'Date de fin',
+                'widget' => 'single_text',
             ])
         ;
     }

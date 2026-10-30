@@ -8,6 +8,9 @@
             <div class="trip-detail-header__title">
                 <div>
                     <h1>{{ trip.tripName }}</h1>
+                    <p class="trip-detail-meta">
+                        {{ trip.tripStartDate|date('d/m/Y') }} → {{ trip.tripEndDate|date('d/m/Y') }}
+                    </p>
                     <p class="trip-detail-meta">{{ trip.tripPeopleCount }} voyageur{% if trip.tripPeopleCount > 1 %}s{% endif %}{% if trip.tripPlannedBudget %} • {{ trip.tripPlannedBudget|number_format(2, ',', ' ') }} €{% endif %}</p>
                 </div>
                 <button type="button" class="share-btn" id="share-trip" title="Partager" data-url="{{ url('app_trip_show', {'id': trip.id}) }}" data-title="{{ trip.tripName }}"><i class="fa-solid fa-share-nodes" style="color: #183fb4;"></i></button>
@@ -31,7 +34,8 @@
                 {% if stepsWithWeather is not empty %}
                     <div class="steps-list">
                         {% for item in stepsWithWeather %}
-                            <div class="step-card">
+                            {% set stepPast = item.step.stepEndDate < date('today') %}
+                            <div class="step-card{% if stepPast %} is-past{% endif %}">
                                 <div class="step-card__header">
                                     <h3>{{ item.step.stepTitle }}</h3>
                                     <span class="step-card__location">📍 {{ item.step.location.locationName }}</span>
