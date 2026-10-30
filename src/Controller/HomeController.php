@@ -4,8 +4,9 @@ namespace App\Controller;
 
 use App\Repository\LocationRepository;
 use App\Repository\TripRepository;
-use App\Service\WeatherService;
+use App\Service\DestinationImageService;
 use App\Service\GeoNamesService;
+use App\Service\WeatherService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,7 +18,8 @@ final class HomeController extends AbstractController
         LocationRepository $locationRepository,
         TripRepository $tripRepository,
         WeatherService $weatherService,
-        GeoNamesService $geoNamesService
+        GeoNamesService $geoNamesService,
+        DestinationImageService $imageService
     ): Response {
         // Get all locations
         $allLocations = $locationRepository->findAll();
@@ -33,6 +35,7 @@ final class HomeController extends AbstractController
                 'location' => $location,
                 'weather' => $weatherService->getCurrentWeather($location->getLocationName()),
                 'country_info' => $geoNamesService->getCountryInfo($location->getLocationCountry()),
+                'image' => $imageService->getImageUrl($location->getLocationName()),
             ];
         }
 

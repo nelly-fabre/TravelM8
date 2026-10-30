@@ -9,6 +9,7 @@
 parameters:
     openWeatherApiKey: "%env(OPENWEATHER_API_KEY)%"
     geoNamesUsername: "%env(GEONAMES_USERNAME)%"
+    pixabayApiKey: "%env(PIXABAY_API_KEY)%"
 
 services:
     # default configuration for services in *this* file
@@ -20,6 +21,10 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: "../src/"
+
+    App\Service\DestinationImageService:
+        arguments:
+            $pixabayApiKey: "%pixabayApiKey%"
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
