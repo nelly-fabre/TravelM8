@@ -4,6 +4,7 @@
 
 {% block body %}
     <div class="trip-detail-container">
+        <a href="{{ path('app_trip_index') }}" class="btn btn-secondary trip-detail-back"><i class="fa-regular fa-circle-left"></i>Retour</a>
         <div class="trip-detail-header">
             <div class="trip-detail-header__title">
                 <div>
@@ -16,12 +17,13 @@
                 <button type="button" class="share-btn" id="share-trip" title="Partager" data-url="{{ url('app_trip_show', {'id': trip.id}) }}" data-title="{{ trip.tripName }}"><i class="fa-solid fa-share-nodes" style="color: #183fb4;"></i></button>
             </div>
             <div class="trip-detail-header__actions">
+                <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-primary">Modifier</a>
                 <form method="post" action="{{ path('app_trip_delete', {'id': trip.id}) }}" class="trip-detail-header__delete">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete-trip' ~ trip.id) }}">
                     <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer ce voyage</button>
                 </form>
-                <a href="{{ path('app_trip_edit', {'id': trip.id}) }}" class="btn btn-primary">Éditer</a>
-                <a href="{{ path('app_trip_index') }}" class="btn btn-secondary">Retour</a>
+                
+                
             </div>
         </div>
 

@@ -51,6 +51,18 @@
     margin: 0;
 }
 
+.trip-card__title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.trip-card__title-row .share-btn {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
 .trip-card__dates {
     margin: 0.25rem 0 0;
     font-size: 0.9rem;
@@ -115,6 +127,10 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 2rem;
+}
+
+trip-detail-back {
+    margin-bottom: 1.5rem;
 }
 
 // Steps and checklist side by side on desktop

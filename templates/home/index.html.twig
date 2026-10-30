@@ -36,11 +36,11 @@
 
     <div class="feature-cards">
         <a href="{{ path('app_weather') }}" class="feature-card">Météo</a>
-        <div class="feature-card soon">Traducteur</div>
-        <div class="feature-card soon">Convertisseur</div>
+        <div class="feature-card feature-card--soon" aria-disabled="true">Traducteur</div>
+        <div class="feature-card feature-card--soon" aria-disabled="true">Convertisseur</div>
         <a href="{{ path('app_trip_new') }}" class="feature-card">Itinéraire</a>
-        <div class="feature-card">Checklist</div>
-        <div class="feature-card">Partage</div>
+        <a href="{{ path('app_trip_index') }}" class="feature-card">Checklist</a>
+        <a href="{{ path('app_trip_index') }}" class="feature-card">Partage</a>
     </div>
 
     <section class="destinations">

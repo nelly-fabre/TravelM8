@@ -70,4 +70,20 @@
             clearList();
         }
     });
+
+    input.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+
+        const firstSuggestion = list.querySelector("li");
+        if (!firstSuggestion) return;
+
+        event.preventDefault();
+        firstSuggestion.click();
+
+        // Submit the search directly if this input is inside a form that
+        // should react to the selection (weather page)
+        if (input.form && input.form.dataset.autoSubmit !== undefined) {
+            input.form.requestSubmit();
+        }
+    });
 })();

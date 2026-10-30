@@ -9,7 +9,7 @@
             <p>Prévisions sur 5 jours</p>
         </div>
 
-        <form method="get" action="{{ path('app_weather') }}" class="search-bar">
+        <form method="get" action="{{ path('app_weather') }}" class="search-bar" data-auto-submit>
             <input
                 type="text"
                 id="city-input"
@@ -33,6 +33,7 @@
                         <span class="forecast-card__date">{{ day.date|date('d/m', 'Europe/Paris') }}</span>
                         <span class="forecast-card__temp">{{ day.temperature }}°C</span>
                         <span class="forecast-card__desc">{{ day.description }}</span>
+                        <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="{{ day.description }}" class="forecast-card__icon">
                     </div>
                 {% endfor %}
             </div>

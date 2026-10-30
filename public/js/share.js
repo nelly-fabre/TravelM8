@@ -1,24 +1,26 @@
 (() => {
-    const button = document.getElementById("share-trip");
-    if (!button) return;
+    const buttons = document.querySelectorAll(".share-btn");
+    if (buttons.length === 0) return;
 
-    const { url, title } = button.dataset;
+    buttons.forEach((button) => {
+        const { url, title } = button.dataset;
 
-    button.addEventListener("click", async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({ title, url });
-            } catch (error) {
-                // L'utilisateur a annulé : rien à faire
+        button.addEventListener("click", async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, url });
+                } catch (error) {
+                    // User cancelled the share sheet: nothing to do
+                }
+                return;
             }
-            return;
-        }
 
-        try {
-            await navigator.clipboard.writeText(url);
-            button.title = "Lien copié !";
-        } catch (error) {
-            window.prompt("Copiez ce lien :", url);
-        }
+            try {
+                await navigator.clipboard.writeText(url);
+                button.title = "Link copied!";
+            } catch (error) {
+                window.prompt("Copy this link:", url);
+            }
+        });
     });
 })();
