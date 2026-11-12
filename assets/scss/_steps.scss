@@ -25,7 +25,8 @@
 
 // Step card
 .step-card {
-    background: var(--color-primary-light);
+    background: var(--color-surface);
+    opacity: 0.85;
     border: 1px solid var(--color-border);
     border-left: 4px solid var(--color-primary);
     border-radius: var(--radius-md);
@@ -110,6 +111,6 @@
 }
 
 .is-past {
-    opacity: 0.5;
+    opacity: 0.7;
     filter: grayscale(0.6);
 }

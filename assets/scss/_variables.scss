@@ -26,6 +26,8 @@ $font-body: "Inter", sans-serif;
     --shadow-card: #{$shadow-card};
     --font-display: #{$font-display};
     --font-body: #{$font-body};
+    --navbar-height: 80px;
+    --footer-height: 70px;
 }
 
 // Dark theme, when chosen explicitly with the toggle
@@ -36,6 +38,8 @@ $font-body: "Inter", sans-serif;
     --color-muted: #9aa3b2;
     --color-border: #22345a;
     --color-primary-dark: #4a74ff;
+    --navbar-height: 80px;
+    --footer-height: 70px;
 }
 
 // Follow the system preference when no choice is saved
@@ -47,5 +51,11 @@ $font-body: "Inter", sans-serif;
         --color-muted: #9aa3b2;
         --color-border: #22345a;
         --color-primary-dark: #4a74ff;
+    }
+}
+
+@media (min-width: 861px) {
+    :root {
+        --footer-height: 60px;
     }
 }

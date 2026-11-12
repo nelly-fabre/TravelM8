@@ -3,43 +3,45 @@
 {% block title %}Météo - TravelM8{% endblock %}
 
 {% block body %}
-    <div class="trip-form-container">
-        <div class="trip-form-header">
-            <h1>Météo</h1>
-            <p>Prévisions sur 5 jours</p>
-        </div>
-
-        <form method="get" action="{{ path('app_weather') }}" class="search-bar" data-auto-submit>
-            <input
-                type="text"
-                id="city-input"
-                class="form-control city-autocomplete"
-                placeholder="Rechercher une ville..."
-                autocomplete="off"
-                data-endpoint="{{ path('app_search_cities') }}"
-                value="{{ city }}"
-            >
-            <input type="hidden" name="city" id="city-name">
-            <input type="hidden" name="lat" id="lat">
-            <input type="hidden" name="lon" id="lon">
-            <button type="submit" class="btn btn-primary">Voir la météo</button>
-        </form>
-
-        {% if forecast is not null %}
-            <h2 class="forecast-title">Prévisions pour {{ city }}</h2>
-            <div class="forecast-grid">
-                {% for day in forecast %}
-                    <div class="forecast-card">
-                        <span class="forecast-card__date">{{ day.date|date('d/m', 'Europe/Paris') }}</span>
-                        <span class="forecast-card__temp">{{ day.temperature }}°C</span>
-                        <span class="forecast-card__desc">{{ day.description }}</span>
-                        <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="{{ day.description }}" class="forecast-card__icon">
-                    </div>
-                {% endfor %}
+    <div class="auth-page" style="--page-bg: url('{{ asset('img/meteo2.webp') }}');">
+        <div class="trip-form-container">
+            <div class="trip-form-header">
+                <h1>Météo</h1>
+                <p>Prévisions sur 5 jours</p>
             </div>
-        {% elseif city %}
-            <p class="empty-section">Météo indisponible pour cette ville.</p>
-        {% endif %}
+
+            <form method="get" action="{{ path('app_weather') }}" class="search-bar" data-auto-submit>
+                <input
+                    type="text"
+                    id="city-input"
+                    class="form-control city-autocomplete"
+                    placeholder="Rechercher une ville..."
+                    autocomplete="off"
+                    data-endpoint="{{ path('app_search_cities') }}"
+                    value="{{ city }}"
+                >
+                <input type="hidden" name="city" id="city-name">
+                <input type="hidden" name="lat" id="lat">
+                <input type="hidden" name="lon" id="lon">
+                <button type="submit" class="btn btn-primary">Voir la météo</button>
+            </form>
+
+            {% if forecast is not null %}
+                <h2 class="forecast-title">Prévisions pour {{ city }}</h2>
+                <div class="forecast-grid">
+                    {% for day in forecast %}
+                        <div class="forecast-card">
+                            <span class="forecast-card__date">{{ day.date|date('d/m', 'Europe/Paris') }}</span>
+                            <span class="forecast-card__temp">{{ day.temperature }}°C</span>
+                            <span class="forecast-card__desc">{{ day.description }}</span>
+                            <img src="https://openweathermap.org/img/wn/{{ day.icon }}@2x.png" alt="{{ day.description }}" class="forecast-card__icon">
+                        </div>
+                    {% endfor %}
+                </div>
+            {% elseif city %}
+                <p class="empty-section">Météo indisponible pour cette ville.</p>
+            {% endif %}
+        </div>
     </div>
     <script src="/js/city-autocomplete.js" defer></script>
 {% endblock %}

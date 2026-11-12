@@ -39,8 +39,8 @@
                         <a href="{{ path('app_admin_dashboard') }}" class="navbar__link">Tableau de bord</a>
                     {% endif %}
                     {% if app.user %}
-                        <a href="{{ path('app_profile') }}" class="navbar__link">Mon profil</a>
                         <a href="{{ path('app_trip_index') }}" class="navbar__link">Mes voyages</a>
+                        <a href="{{ path('app_profile') }}" class="navbar__link">Mon profil</a>
                         <a href="{{ path('app_logout') }}" class="navbar__link navbar__link--logout">Déconnexion</a>
                     {% else %}
                         <a href="{{ path('app_login') }}" class="navbar__link">Connexion</a>
@@ -62,6 +62,16 @@
                 </div>
             </div>
         </div>
+
+        <footer class="footer">
+            <div class="footer__inner">
+                <p class="footer__copyright">&copy; {{ 'now'|date('Y') }} TravelM8</p>
+                <nav class="footer__links">
+                    <a href="{{ path('app_legal_notice') }}">Mentions légales</a>
+                    <a href="{{ path('app_privacy') }}">Politique de confidentialité</a>
+                </nav>
+            </div>
+        </footer>
 
         <script src="/js/share.js" defer></script>
         <script src="/js/theme-toggle.js" defer></script>

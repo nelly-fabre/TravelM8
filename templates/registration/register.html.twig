@@ -3,43 +3,45 @@
 {% block title %}Inscription - TravelM8{% endblock %}
 
 {% block body %}
-<div class="trip-form-container">
-    <div class="trip-form-header">
-        <h1>Inscription</h1>
-        <p>Créez votre compte pour commencer à planifier vos voyages</p>
+    <div class="auth-page" style="--page-bg: url('{{ asset('img/login_img.webp') }}');">
+        <div class="trip-form-container">
+            <div class="trip-form-header">
+                <h1>Inscription</h1>
+                <p>Créez votre compte pour commencer à planifier vos voyages</p>
+            </div>
+
+            <div class="form-wrapper">
+                {{ form_errors(registrationForm) }}
+
+                {{ form_start(registrationForm, {'attr': {'class': 'trip-form'}}) }}
+                    <div class="form-group">
+                        {{ form_label(registrationForm.userName, 'Nom') }}
+                        {{ form_widget(registrationForm.userName, {'attr': {'class': 'form-control', 'placeholder': 'ex: Thomas'}}) }}
+                        {{ form_errors(registrationForm.userName) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(registrationForm.userEmail, 'Adresse e-mail') }}
+                        {{ form_widget(registrationForm.userEmail, {'attr': {'class': 'form-control', 'placeholder': 'nom@exemple.com'}}) }}
+                        {{ form_errors(registrationForm.userEmail) }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
+                        {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(registrationForm.plainPassword) }}
+                    </div>
+
+                    <div class="form-group form-group--checkbox">
+                        {{ form_widget(registrationForm.agreeTerms) }}
+                        {{ form_label(registrationForm.agreeTerms, "J'accepte la <a href=\"" ~ path('app_privacy') ~ "\" class=\"terms-link\">politique de confidentialité</a>", { label_html: true }) }}
+                        {{ form_errors(registrationForm.agreeTerms) }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">S'inscrire</button>
+                </div>
+                {{ form_end(registrationForm) }}
+            </div>
+        </div>
     </div>
-
-    <div class="form-wrapper">
-        {{ form_errors(registrationForm) }}
-
-        {{ form_start(registrationForm, {'attr': {'class': 'trip-form'}}) }}
-            <div class="form-group">
-                {{ form_label(registrationForm.userName, 'Nom') }}
-                {{ form_widget(registrationForm.userName, {'attr': {'class': 'form-control', 'placeholder': 'ex: Thomas'}}) }}
-                {{ form_errors(registrationForm.userName) }}
-            </div>
-            <div class="form-group">
-                {{ form_label(registrationForm.userEmail, 'Adresse e-mail') }}
-                {{ form_widget(registrationForm.userEmail, {'attr': {'class': 'form-control', 'placeholder': 'nom@exemple.com'}}) }}
-                {{ form_errors(registrationForm.userEmail) }}
-            </div>
-
-            <div class="form-group">
-                {{ form_label(registrationForm.plainPassword, 'Mot de passe') }}
-                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
-                {{ form_errors(registrationForm.plainPassword) }}
-            </div>
-
-            <div class="form-group form-group--checkbox">
-                {{ form_label(registrationForm.agreeTerms, "J'accepte les conditions d'utilisation") }}
-                {{ form_widget(registrationForm.agreeTerms) }}
-                {{ form_errors(registrationForm.agreeTerms) }}
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">S'inscrire</button>
-            </div>
-        {{ form_end(registrationForm) }}
-    </div>
-</div>
 {% endblock %}
