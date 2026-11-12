@@ -9,7 +9,7 @@
 parameters:
     openWeatherApiKey: "%env(OPENWEATHER_API_KEY)%"
     geoNamesUsername: "%env(GEONAMES_USERNAME)%"
-    pixabayApiKey: "%env(PIXABAY_API_KEY)%"
+    pexafyApiKey: "%env(PEXAFY_API_KEY)%"
 
 services:
     # default configuration for services in *this* file
@@ -24,7 +24,7 @@ services:
 
     App\Service\DestinationImageService:
         arguments:
-            $pixabayApiKey: "%pixabayApiKey%"
+            $pexafyApiKey: "%pexafyApiKey%"
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

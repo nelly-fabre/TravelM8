@@ -11,7 +11,7 @@ class DestinationImageService
     public function __construct(
         private HttpClientInterface $httpClient,
         private CacheInterface $cache,
-        private string $pixabayApiKey,
+        private string $pexafyApiKey
     ) {}
 
     /**
@@ -20,18 +20,16 @@ class DestinationImageService
      */
     public function getImageUrl(string $cityName): ?string
     {
-        return $this->cache->get('destination_image_' . md5($cityName), function (ItemInterface $item) use ($cityName) {
+        return $this->cache->get('destination_image_pexafy_' . md5($cityName), function (ItemInterface $item) use ($cityName) {
             $item->expiresAfter(60 * 60 * 24 * 30);
 
             try {
-                $response = $this->httpClient->request('GET', 'https://pixabay.com/api/', [
+                $response = $this->httpClient->request('GET', 'https://api.pexafy.com/api/v1/search/photos', [
+                    'headers' => [
+                        'x-api-key' => $this->pexafyApiKey,
+                    ],
                     'query' => [
-                        'key' => $this->pixabayApiKey,
-                        'q' => $cityName . ' city',
-                        'image_type' => 'photo',
-                        'orientation' => 'horizontal',
-                        'per_page' => 3,
-                        'safesearch' => 'true',
+                        'q' => $cityName . ' landmark travel',
                     ],
                     'timeout' => 5,
                 ]);
@@ -41,7 +39,7 @@ class DestinationImageService
                 return null;
             }
 
-            return $data['hits'][0]['webformatURL'] ?? null;
+            return $data['data'][0]['urls']['regular'] ?? null;
         });
     }
 }
