@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: TripRepository::class)]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
@@ -48,10 +49,11 @@ class Trip
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[Assert\NotNull(message: 'La date de début est obligatoire.')]
+    #[ORM\Column]
     private ?\DateTimeImmutable $tripStartDate = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $tripEndDate = null;
 
     public function __construct()
@@ -213,7 +215,7 @@ class Trip
         return $this->tripEndDate;
     }
 
-    public function setTripEndDate(\DateTimeImmutable $tripEndDate): static
+    public function setTripEndDate(?\DateTimeImmutable $tripEndDate): static
     {
         $this->tripEndDate = $tripEndDate;
 
