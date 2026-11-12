@@ -29,6 +29,7 @@ security:
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/trip, roles: ROLE_USER }
         - { path: ^/profil, roles: ROLE_USER }
+        - { path: ^/meteo, roles: PUBLIC_ACCESS }
 
     role_hierarchy:
         ROLE_ADMIN: ROLE_USER

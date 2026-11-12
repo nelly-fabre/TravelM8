@@ -35,10 +35,12 @@ class TripType extends AbstractType
             ->add('tripStartDate', DateType::class, [
                 'label' => 'Date de début',
                 'widget' => 'single_text',
+                'required' => true,
             ])
             ->add('tripEndDate', DateType::class, [
                 'label' => 'Date de fin',
                 'widget' => 'single_text',
+                'required' => false,
             ])
         ;
     }
