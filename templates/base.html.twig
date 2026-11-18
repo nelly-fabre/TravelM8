@@ -4,6 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}TravelM8{% endblock %}</title>
+        <meta name="description" content="{% block meta_description %}TravelM8, votre compagnon de voyage : météo, itinéraire, checklist et partage de voyage.{% endblock %}">
+        {% block robots %}{% endblock %}
+        <meta property="og:title" content="{{ block('title') }}">
+        <meta property="og:description" content="{{ block('meta_description') }}">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">
+        <link rel="canonical" href="{{ url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">
         <script>
             (() => {
                 const saved = localStorage.getItem("theme");

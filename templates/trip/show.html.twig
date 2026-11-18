@@ -46,7 +46,7 @@
                                     <div class="step-card__dates">
                                         <span>{{ item.step.stepStartDate|date('d/m/Y') }}</span>
                                         <span>→</span>
-                                        <span>{{ trip.tripStartDate|date('d/m/Y') }}{% if trip.tripEndDate %} → {{ trip.tripEndDate|date('d/m/Y') }}{% endif %}</span>
+                                        <span>{{ item.step.stepEndDate|date('d/m/Y') }}</span>
                                     </div>
                                     {% if item.weather %}
                                         <div class="step-card__weather">

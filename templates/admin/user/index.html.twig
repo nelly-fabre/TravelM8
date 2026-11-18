@@ -1,77 +1,88 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Utilisateurs - Admin{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 
 {% block body %}
-    <div class="trips-container">
-        <div class="trips-header">
-            <h1>Gestion des utilisateurs</h1>
-            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">Tableau de bord</a>
-        </div>
-
-        {% for message in app.flashes('success') %}
-            <p class="alert alert-success">{{ message }}</p>
-        {% endfor %}
-
-        <form method="get" action="{{ path('app_admin_user_index') }}" class="admin-search">
-            <div class="admin-search__field">
-                <input type="text" name="q" value="{{ search }}" placeholder="Rechercher par nom ou e-mail..." class="form-control">
-                {% if search is not empty %}
-                    <a
-                        href="{{ path('app_admin_user_index', {'sort': sort, 'direction': direction}) }}"
-                        class="admin-search__reset"
-                        aria-label="Réinitialiser la recherche"
-                        title="Réinitialiser la recherche"
-                    >&times;</a>
-                {% endif %}
+    <div class="trips-page" style="--page-bg: url('{{ asset('img/stat.webp') }}');">
+        <div class="trips-container">
+            <div class="trips-header">
+                <h1>Gestion des utilisateurs</h1>
+                <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary btn-secondary--ink"><i class="fa-regular fa-circle-left"></i>Tableau de bord</a>
             </div>
-            <input type="hidden" name="sort" value="{{ sort }}">
-            <input type="hidden" name="direction" value="{{ direction }}">
-            <button type="submit" class="btn btn-primary">Rechercher</button>
-        </form>
 
-        {% set nextDirection = direction == 'ASC' ? 'DESC' : 'ASC' %}
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>
+            {% for message in app.flashes('success') %}
+                <p class="alert alert-success">{{ message }}</p>
+            {% endfor %}
+
+            <form method="get" action="{{ path('app_admin_user_index') }}" class="admin-search">
+                <div class="admin-search__field">
+                    <input type="text" name="q" value="{{ search }}" placeholder="Rechercher par nom ou e-mail..." class="form-control">
+                    {% if search is not empty %}
                         <a
-                            href="{{ path('app_admin_user_index', {'q' : search, 'sort' : 'userName', 'direction' : (sort == 'userName' ? nextDirection : 'ASC')}) }}"
-                            class="admin-sort{% if sort == 'userName' %} admin-sort--active{% endif %}"
-                        >
-                            <span class="admin-sort__label">Nom</span>
-                            <span class="admin-sort__arrow">{{ sort == 'userName' and direction == 'DESC' ? '▼' : '▲' }}</span>
-                        </a>
-                    </th>
-                    <th>Email</th>
-                    <th>
-                        <a
-                            href="{{ path('app_admin_user_index', {'q' : search, 'sort' : 'role', 'direction' : (sort == 'role' ? nextDirection : 'ASC')}) }}"
-                            class="admin-sort{% if sort == 'role' %} admin-sort--active{% endif %}"
-                        >
-                            <span class="admin-sort__label">Rôle</span>
-                            <span class="admin-sort__arrow">{{ sort == 'role' and direction == 'DESC' ? '▼' : '▲' }}</span>
-                        </a>
-                    </th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for user in users %}
-                    <tr>
-                        <td>{{ user.userName }}</td>
-                        <td>{{ user.userEmail }}</td>
-                        <td>{{ user.role ? user.role.roleName : '—' }}</td>
-                        <td class="admin-table__actions">
-                            <a href="{{ path('app_admin_user_edit', {'id': user.id}) }}" class="btn btn-secondary">Modifier</a>
-                            <form method="post" action="{{ path('app_admin_user_anonymize', {'id': user.id}) }}">
-                                <input type="hidden" name="_token" value="{{ csrf_token('anonymize-user' ~ user.id) }}">
-                                <button type="submit" class="btn btn-outline-danger" data-confirm-message="Anonymiser cet utilisateur ? Cette action est irréversible.">Anonymiser</button>
-                            </form>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                            href="{{ path('app_admin_user_index', {'sort': sort, 'direction': direction}) }}"
+                            class="admin-search__reset"
+                            aria-label="Réinitialiser la recherche"
+                            title="Réinitialiser la recherche"
+                        >&times;</a>
+                    {% endif %}
+                </div>
+                <input type="hidden" name="sort" value="{{ sort }}">
+                <input type="hidden" name="direction" value="{{ direction }}">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </form>
+
+            {% set nextDirection = direction == 'ASC' ? 'DESC' : 'ASC' %}
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <a
+                                    href="{{ path('app_admin_user_index', {'q' : search, 'sort' : 'userName', 'direction' : (sort == 'userName' ? nextDirection : 'ASC')}) }}"
+                                    class="admin-sort{% if sort == 'userName' %} admin-sort--active{% endif %}"
+                                >
+                                    <span class="admin-sort__label">Nom</span>
+                                    <span class="admin-sort__arrow">{{ sort == 'userName' and direction == 'DESC' ? '▼' : '▲' }}</span>
+                                </a>
+                            </th>
+                            <th>Email</th>
+                            <th>
+                                <a
+                                    href="{{ path('app_admin_user_index', {'q' : search, 'sort' : 'role', 'direction' : (sort == 'role' ? nextDirection : 'ASC')}) }}"
+                                    class="admin-sort{% if sort == 'role' %} admin-sort--active{% endif %}"
+                                >
+                                    <span class="admin-sort__label">Rôle</span>
+                                    <span class="admin-sort__arrow">{{ sort == 'role' and direction == 'DESC' ? '▼' : '▲' }}</span>
+                                </a>
+                            </th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.userName }}</td>
+                                <td>{{ user.userEmail }}</td>
+                                <td>
+                                    {% if user.role %}
+                                        {{ user.role.roleName == 'ROLE_ADMIN' ? 'Admin' : 'Utilisateur' }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td class="admin-table__actions">
+                                    <a href="{{ path('app_admin_user_edit', {'id': user.id}) }}" class="btn btn-secondary">Modifier</a>
+                                    <form method="post" action="{{ path('app_admin_user_anonymize', {'id': user.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('anonymize-user' ~ user.id) }}">
+                                        <button type="submit" class="btn btn-outline-danger" data-confirm-message="Anonymiser cet utilisateur ? Cette action est irréversible.">Anonymiser</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 {% endblock %}

@@ -1,70 +1,75 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Tableau de bord - Admin{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 
 {% block body %}
-    <div class="trips-container">
-        <div class="trips-header">
-            <h1>Tableau de bord</h1>
-            <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary">Gérer les utilisateurs</a>
-        </div>
+    <div class="trips-page" style="--page-bg: url('{{ asset('img/stat.webp') }}');">
+        <div class="trips-container">
+            <div class="trips-header">
+                <h1>Tableau de bord</h1>
+                <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary btn-secondary--ink">Gérer les utilisateurs<i class="fa-regular fa-circle-right"></i></a>
+            </div>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-card__label">Utilisateurs</span>
-                <span class="stat-card__value">{{ userCount }}</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-card__label">Voyages totaux créés</span>
-                <span class="stat-card__value">{{ tripCount }}</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-card__label">Voyages par utilisateur (moyenne)</span>
-                <span class="stat-card__value">{{ averageTripsPerUser|number_format(1, ',', ' ') }}</span>
-            </div>
-        </div>
-        <div class="charts-grid">
-            <div class="chart-card">
-                <h2>Nouveaux utilisateurs par mois</h2>
-                <div class="chart-card__canvas">
-                    <canvas id="usersChart"></canvas>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-card__label">Utilisateurs</span>
+                    <span class="stat-card__value">{{ userCount }}</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__label">Voyages totaux créés</span>
+                    <span class="stat-card__value">{{ tripCount }}</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__label">Voyages par utilisateur (moyenne)</span>
+                    <span class="stat-card__value">{{ averageTripsPerUser|number_format(1, ',', ' ') }}</span>
                 </div>
             </div>
-            <div class="chart-card">
-                <h2>Voyages créés par mois</h2>
-                <div class="chart-card__canvas">
-                    <canvas id="tripsChart"></canvas>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h2>Nouveaux utilisateurs par mois</h2>
+                    <div class="chart-card__canvas">
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h2>Voyages créés par mois</h2>
+                    <div class="chart-card__canvas">
+                        <canvas id="tripsChart"></canvas>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="chart-card top-cities">
-            <h2>Top 10 des villes les plus choisies</h2>
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th class="top-cities__rank">#</th>
-                        <th>Ville</th>
-                        <th>Pays</th>
-                        <th class="top-cities__total">Étapes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for city in topCities %}
-                        <tr>
-                            <td class="top-cities__rank">
-                                <span class="top-cities__badge">{{ loop.index }}</span>
-                            </td>
-                            <td>{{ city.name }}</td>
-                            <td>{{ city.country }}</td>
-                            <td class="top-cities__total">{{ city.total }}</td>
-                        </tr>
-                    {% else %}
-                        <tr>
-                            <td colspan="4">Aucune étape pour le moment.</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+            <div class="chart-card top-cities">
+                <h2>Top 10 des villes les plus choisies</h2>
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th class="top-cities__rank">#</th>
+                                <th>Ville</th>
+                                <th>Pays</th>
+                                <th class="top-cities__total">Étapes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for city in topCities %}
+                                <tr>
+                                    <td class="top-cities__rank">
+                                        <span class="top-cities__badge">{{ loop.index }}</span>
+                                    </td>
+                                    <td>{{ city.name }}</td>
+                                    <td>{{ city.country }}</td>
+                                    <td class="top-cities__total">{{ city.total }}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="4">Aucune étape pour le moment.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

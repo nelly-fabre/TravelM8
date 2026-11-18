@@ -41,6 +41,11 @@
     align-items: center;
     margin-bottom: 2rem;
 
+    @media (min-width: 861px) {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
     h1 {
         font-size: 2rem;
         color: var(--color-ink);
@@ -159,7 +164,7 @@
     padding: 2rem;
 }
 
-trip-detail-back {
+.trip-detail-back {
     margin-bottom: 1.5rem;
 }
 

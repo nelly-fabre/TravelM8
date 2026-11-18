@@ -3,14 +3,16 @@
 {% block title %}Créer un voyage - TravelM8{% endblock %}
 
 {% block body %}
-<div class="trip-form-container">
-    <div class="trip-form-header">
-        <h1>Créer un nouveau voyage</h1>
-        <p>Planifiez votre prochain voyage et gardez tout organisé</p>
+    <div class="auth-page" style="--page-bg: url('{{ asset('img/travel.webp') }}');">
+        <div class="trip-form-container">
+            <div class="trip-form-header">
+                <h1>Créer un nouveau voyage</h1>
+                <p>Planifiez votre prochain voyage et gardez tout organisé</p>
+            </div>
+
+            {{ include('trip/_form.html.twig', {'button_label': 'Créer mon voyage'}) }}
+
+            <a href="{{ path('app_trip_index') }}" class="btn btn-secondary"><i class="fa-regular fa-circle-left"></i>Retour à mes voyages</a>
+        </div>
     </div>
-
-    {{ include('trip/_form.html.twig', {'button_label': 'Créer mon voyage'}) }}
-
-    <a href="{{ path('app_trip_index') }}" class="btn btn-secondary">Retour à mes voyages</a>
-</div>
 {% endblock %}
