@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 // Base form controls
 * {
     box-sizing: border-box;
@@ -22,7 +24,7 @@ select {
     &:focus {
         outline: none;
         border-color: var(--color-primary);
-        box-shadow: 0 0 0 3px rgba(47, 95, 238, 0.1);
+        box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
     }
 
     &::placeholder {

@@ -1,14 +1,14 @@
 // Design tokens: SCSS variables (compile-time)
-$color-primary: #2f5fee;
-$color-primary-dark: #1e3fc7;
-$color-ink: #14161b;
-$color-muted: #5b6472;
-$color-surface: #fbfaf8;
-$color-surface-alt: #f5f7fb;
-$color-border: #e4e7ec;
+$color-primary: #b4502e;
+$color-primary-dark: #8e3b1f;
+$color-ink: #2a1812;
+$color-muted: #71584b;
+$color-surface: #fbf3ec;
+$color-surface-alt: #f5e6da;
+$color-border: #e6d2c2;
 $radius-lg: 20px;
 $radius-md: 12px;
-$shadow-card: 0 8px 24px rgba(16, 19, 26, 0.06);
+$shadow-card: 0 8px 24px rgba(42, 24, 18, 0.08);
 $font-display: "Plus Jakarta Sans", sans-serif;
 $font-body: "Inter", sans-serif;
 
@@ -32,26 +32,15 @@ $font-body: "Inter", sans-serif;
 
 // Dark theme, when chosen explicitly with the toggle
 :root[data-theme="dark"] {
-    --color-surface: #0f1a33;
-    --color-surface-alt: #16243f;
-    --color-ink: #f2f3f5;
-    --color-muted: #9aa3b2;
-    --color-border: #22345a;
-    --color-primary-dark: #4a74ff;
+    --color-primary: #e07a55;
+    --color-primary-dark: #ee9a76;
+    --color-surface: #1b120e;
+    --color-surface-alt: #281b15;
+    --color-ink: #f8eee6;
+    --color-muted: #c9b3a3;
+    --color-border: #3b2a20;
     --navbar-height: 80px;
     --footer-height: 70px;
-}
-
-// Follow the system preference when no choice is saved
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --color-surface: #0f1a33;
-        --color-surface-alt: #16243f;
-        --color-ink: #f2f3f5;
-        --color-muted: #9aa3b2;
-        --color-border: #22345a;
-        --color-primary-dark: #4a74ff;
-    }
 }
 
 @media (min-width: 861px) {

@@ -48,7 +48,7 @@
         <h2>Destinations populaires</h2>
         <div class="destinations-grid">
             {% for dest in destinations %}
-                <div class="destination-card">
+                <a href="{{ path('app_trip_new', {'destination': dest.location.locationName}) }}" class="destination-card">
                     <div class="destination-thumb"{% if dest.image %} style="background-image: url('{{ dest.image }}');"{% endif %}>
                         {% if not dest.image %}{{ dest.location.locationName|slice(0, 1) }}{% endif %}
                     </div>
@@ -57,7 +57,7 @@
                     {% if dest.weather %}
                         <p class="weather">{{ dest.weather.temperature|round }}°C - {{ dest.weather.description }}</p>
                     {% endif %}
-                </div>
+                </a>
             {% endfor %}
         </div>
     </section>

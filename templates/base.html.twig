@@ -4,6 +4,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}TravelM8{% endblock %}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('img/plane_favicon.svg') }}">
+        <link rel="shortcut icon" href="{{ asset('img/plane_favicon.svg') }}">
         <meta name="description" content="{% block meta_description %}TravelM8, votre compagnon de voyage : météo, itinéraire, checklist et partage de voyage.{% endblock %}">
         {% block robots %}{% endblock %}
         <meta property="og:title" content="{{ block('title') }}">
@@ -13,10 +15,11 @@
         <link rel="canonical" href="{{ url(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')) }}">
         <script>
             (() => {
-                const saved = localStorage.getItem("theme");
-                if (saved) document.documentElement.setAttribute("data-theme", saved);
+                const saved = localStorage.getItem("theme") ?? "light";
+                document.documentElement.setAttribute("data-theme", saved);
             })();
         </script>
+
         <link rel="stylesheet" href="{{ asset('css/style.min.css') }}">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         {% block stylesheets %}{% endblock %}
@@ -32,16 +35,17 @@
                     <span class="navbar__username">{{ app.user.userName }}</span>
                 {% endif %}
 
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
+                    <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+                </button>
+
                 <button class="navbar__burger" id="burger-toggle" aria-label="Menu">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
 
-                <div class="navbar__menu" id="navbar-menu">
-                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer de thème">
-                        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-                    </button>
+                <div class="navbar__menu" id="navbar-menu">                
                     {% if is_granted('ROLE_ADMIN') %}
                         <a href="{{ path('app_admin_dashboard') }}" class="navbar__link">Tableau de bord</a>
                     {% endif %}

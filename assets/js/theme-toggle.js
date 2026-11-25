@@ -21,11 +21,7 @@
 
     button.addEventListener("click", () => {
         const current =
-            root.getAttribute("data-theme") === "dark" ||
-            (!root.getAttribute("data-theme") &&
-                matchMedia("(prefers-color-scheme: dark)").matches)
-                ? "dark"
-                : "light";
+            root.getAttribute("data-theme") === "dark" ? "dark" : "light";
         const next = current === "dark" ? "light" : "dark";
         localStorage.setItem("theme", next);
         apply(next);

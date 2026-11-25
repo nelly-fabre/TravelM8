@@ -36,6 +36,7 @@
 
 // Burger button (mobile only)
 .navbar__burger {
+    margin-left: 0;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -43,7 +44,7 @@
     border: none;
     cursor: pointer;
     padding: 0.5rem;
-    margin-left: auto;
+    flex-shrink: 0;
 
     span {
         width: 24px;
@@ -140,7 +141,7 @@
         padding: 0;
         gap: 2rem;
         align-items: center;
-        margin-left: auto;
+        margin-left: 0;
     }
 
     .navbar__link {
@@ -166,6 +167,8 @@
 }
 
 .theme-toggle {
+    margin-left: auto;
+    flex-shrink: 0;
     background: none;
     border: 1px solid rgba(251, 250, 248, 0.4);
     border-radius: var(--radius-md);

@@ -81,7 +81,7 @@
             datasets: [{
                 label: 'Nouveaux utilisateurs',
                 data: {{ userValues|json_encode|raw }},
-                borderColor: '#2f5fee',
+                borderColor: '#c8602e',
                 tension: 0.3
             }]
         },
@@ -107,7 +107,7 @@
         data: { 
             labels: {{ tripLabels|json_encode|raw }}, 
             datasets: [{ label: 'Voyages créés', data: {{ tripValues|json_encode|raw }}, 
-            borderColor: '#2f5fee', 
+            borderColor: '#c8602e', 
             tension: 0.3 }]
          },
          options: {
