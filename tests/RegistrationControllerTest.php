@@ -1,9 +1,9 @@
 <?php
+
 namespace App\Tests;
 
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManager;
-use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -35,16 +35,16 @@ class RegistrationControllerTest extends WebTestCase
         // Register a new user
         $this->client->request('GET', '/register');
         self::assertResponseIsSuccessful();
-        self::assertPageTitleContains('Register');
 
-        $this->client->submitForm('Register', [
-            'registration_form[email]' => 'me@example.com',
+        $this->client->submitForm("S'inscrire", [
+            'registration_form[userName]' => 'Test',
+            'registration_form[userEmail]' => 'me@example.com',
             'registration_form[plainPassword]' => 'password',
             'registration_form[agreeTerms]' => true,
         ]);
 
-        // Ensure the response redirects after submitting the form, the user exists, and is not verified
-        // self::assertResponseRedirects('/'); @TODO: set the appropriate path that the user is redirected to.
+        // Ensure the response redirects after submitting the form, and the user exists
+        self::assertResponseRedirects('/');
         self::assertCount(1, $this->userRepository->findAll());
     }
 }

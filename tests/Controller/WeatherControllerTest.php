@@ -9,7 +9,7 @@ final class WeatherControllerTest extends WebTestCase
     public function testIndex(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/weather');
+        $client->request('GET', '/meteo');
 
         self::assertResponseIsSuccessful();
     }
