@@ -3,8 +3,10 @@
 namespace App\Entity;
 
 use App\Repository\StepRepository;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: StepRepository::class)]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
@@ -108,5 +110,19 @@ class Step
         $this->deletedAt = $deletedAt;
 
         return $this;
+    }
+
+    #[Assert\Callback]
+    public function validateDates(ExecutionContextInterface $context): void
+    {
+        if ($this->stepStartDate === null || $this->stepEndDate === null) {
+            return;
+        }
+
+        if ($this->stepEndDate < $this->stepStartDate) {
+            $context->buildViolation('La date de fin de l\'étape ne peut pas être antérieure à la date de début.')
+                ->atPath('stepEndDate')
+                ->addViolation();
+        }
     }
 }

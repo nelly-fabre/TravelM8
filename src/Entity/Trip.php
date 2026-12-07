@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: TripRepository::class)]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
@@ -220,5 +221,20 @@ class Trip
         $this->tripEndDate = $tripEndDate;
 
         return $this;
+    }
+
+    #[Assert\Callback]
+    public function validateDates(ExecutionContextInterface $context): void
+    {
+        // end date can be null, but if it's not, it must be after the start date
+        if ($this->tripStartDate === null || $this->tripEndDate === null) {
+            return;
+        }
+
+        if ($this->tripEndDate < $this->tripStartDate) {
+            $context->buildViolation('La date de fin ne peut pas être antérieure à la date de début.')
+                ->atPath('tripEndDate')
+                ->addViolation();
+        }
     }
 }
