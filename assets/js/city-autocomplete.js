@@ -62,7 +62,7 @@
                 });
                 list.appendChild(li);
             });
-        }, 300);
+        }, 100);
     });
 
     document.addEventListener("click", (event) => {

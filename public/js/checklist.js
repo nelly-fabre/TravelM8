@@ -3,7 +3,7 @@
     const addForm = document.querySelector(".checklist-add");
     if (!list || !addForm) return;
 
-    // Cocher / décocher (délégation : fonctionne aussi pour les nouveaux éléments)
+    // chech & uncheck an item
     list.addEventListener("submit", async (event) => {
         const form = event.target.closest(".checklist-item__toggle");
         if (!form) return;
@@ -25,7 +25,7 @@
             : "";
     });
 
-    // Ajouter un élément
+    // Add a new item
     addForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -56,7 +56,7 @@
         addForm.reset();
     });
 
-    // Supprimer un élément
+    // Delete an item
     list.addEventListener("submit", async (event) => {
         const form = event.target.closest(".checklist-item__delete-form");
         if (!form) return;
