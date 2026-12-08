@@ -9,17 +9,15 @@
             if (navigator.share) {
                 try {
                     await navigator.share({ title, url });
-                } catch (error) {
-                    // User cancelled the share sheet: nothing to do
-                }
+                } catch (error) {}
                 return;
             }
 
             try {
                 await navigator.clipboard.writeText(url);
-                button.title = "Link copied!";
+                button.title = "Lien copié!";
             } catch (error) {
-                window.prompt("Copy this link:", url);
+                window.prompt("Copier ce lien :", url);
             }
         });
     });
