@@ -31,6 +31,12 @@
 
     input.addEventListener("input", () => {
         clearTimeout(timer);
+
+        // If the user changes the input, we clear the hidden fields to avoid sending
+        if (forecastLat) forecastLat.value = "";
+        if (forecastLon) forecastLon.value = "";
+        if (cityField) cityField.value = "";
+
         const query = input.value.trim();
 
         if (query.length < 2) {

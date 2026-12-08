@@ -41,6 +41,8 @@
                 </div>
             {% elseif city %}
                 <p class="empty-section">Météo indisponible pour cette ville.</p>
+            {% elseif app.request.query.has('lat') %}
+                <p class="empty-section">Ville introuvable. Choisis une ville dans la liste proposée.</p>
             {% endif %}
         </div>
     </div>

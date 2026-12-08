@@ -18,7 +18,7 @@ final class WeatherController extends AbstractController
         $city = $request->query->get('city');
 
         $forecast = null;
-        if ($latitude !== null && $longitude !== null) {
+        if (is_numeric($latitude) && is_numeric($longitude)) {
             $forecast = $weatherService->getForecast((float) $latitude, (float) $longitude);
         }
 
