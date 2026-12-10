@@ -64,7 +64,7 @@ final class TripController extends AbstractController
             throw $this->createAccessDeniedException('You cannot view this trip.');
         }
 
-        // Enrichir les steps avec la météo & Tri des étapes par date de début (la plus proche en premier)
+        // Eagerly load steps and sort them by start date
         $steps = $trip->getSteps()->toArray();
         usort($steps, fn(Step $a, Step $b) => $a->getStepStartDate() <=> $b->getStepStartDate());
 
@@ -108,7 +108,7 @@ final class TripController extends AbstractController
     public function delete(Request $request, Trip $trip, EntityManagerInterface $entityManager): Response
     {
         if ($trip->getUser() !== $this->getUser()) {
-            throw $this->createAccessDeniedException('You cannot delete this trip.');
+            throw $this->createAccessDeniedException('Vous ne pouvez pas supprimer ce voyage.');
         }
 
         if ($this->isCsrfTokenValid('delete' . $trip->getId(), $request->getPayload()->getString('_token'))) {
